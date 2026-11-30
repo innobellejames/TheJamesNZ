@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Countdown to Christmas 🎄 | The James NZ</title>
+<meta name="description" content="How many sleeps until Christmas? A live countdown with a little advent idea for every day of December, from The James NZ.">
+<link rel="canonical" href="https://www.thejamesnz.com/christmas/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The James NZ">
+<meta property="og:url" content="https://www.thejamesnz.com/christmas/">
+<meta property="og:title" content="🎄 How many sleeps until Christmas?">
+<meta property="og:description" content="Live Christmas countdown with an advent idea for every day of December. Meri Kirihimete from The James NZ!">
+<meta property="og:image" content="https://www.thejamesnz.com/christmas/og-christmas.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A Christmas tree with fairy lights and the words Countdown to Christmas">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f4d32">
+<link rel="icon" href="../apple-touch-icon.png">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1EMG472D8W"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-1EMG472D8W');</script>
+<style>
+*{box-sizing:border-box}html{background:#4a2a2d}
+body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#fff;background:radial-gradient(circle at 80% 10%,#2f8a5b 0,transparent 40%),linear-gradient(150deg,#0b3d27 0%,#14613f 50%,#8e1b2c 100%);background-attachment:fixed;display:flex;flex-direction:column;align-items:center}
+.lights{width:100%;height:30px;display:flex;justify-content:space-around;align-items:flex-start;border-top:3px solid rgba(255,255,255,.35)}
+.lights i{display:block;width:13px;height:19px;margin-top:5px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;box-shadow:0 0 12px currentColor;animation:tw 1.6s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.3}}
+.sleigh{position:fixed;top:40px;left:-180px;font-size:2rem;white-space:nowrap;transform:scaleX(-1);animation:fly 16s linear infinite;pointer-events:none}
+@keyframes fly{0%{left:-180px;top:60px}50%{top:34px}100%{left:110%;top:70px}}
+.spark{position:fixed;top:-12px;color:#fff6c7;opacity:0;animation:fall 9s linear infinite;pointer-events:none}
+@keyframes fall{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.9}100%{transform:translateY(105vh) rotate(200deg);opacity:0}}
+main{width:min(760px,94vw);margin:28px auto 40px;text-align:center;position:relative}
+.tree{width:150px;height:auto;filter:drop-shadow(0 8px 12px rgba(0,0,0,.3))}
+.tree .b{animation:tw 2.2s ease-in-out infinite}
+.tree .s{transform-origin:60px 14px;animation:st 2.4s ease-in-out infinite}
+@keyframes st{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+.kicker{margin:10px 0 0;text-transform:uppercase;letter-spacing:.14em;font-size:.8rem;font-weight:700;color:#ffe8a3}
+h1{margin:6px 0 18px;font-family:Georgia,"Times New Roman",serif;font-size:clamp(2rem,7vw,3.4rem);line-height:1.1}
+.tiles{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.tile{min-width:86px;padding:12px 10px 8px;border-radius:18px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28)}
+.tile b{display:block;font-size:2.4rem;line-height:1.05;font-variant-numeric:tabular-nums}
+.tile small{font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;opacity:.85}
+.tick{animation:tick .5s ease-out}
+@keyframes tick{0%{transform:translateY(-6px) scale(1.15);color:#ffd166}100%{transform:none}}
+.verse{font-style:italic;margin:16px auto 0;max-width:560px;opacity:.95}
+.advent{margin-top:26px;padding-top:16px;border-top:1px dashed rgba(255,255,255,.35)}
+.advent h2{font-size:1.05rem;margin:0 0 10px}
+.doors{display:grid;grid-template-columns:repeat(8,minmax(0,62px));gap:8px;justify-content:center}
+.door{aspect-ratio:1;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.2);color:rgba(255,255,255,.75);font:inherit;font-weight:700;font-size:.9rem;padding:0}
+.door.open{background:#fff8e7;color:#222;font-size:1.3rem;cursor:pointer}
+.door.today{box-shadow:0 0 0 3px #ffd166,0 0 16px #ffd166;animation:glow 1.8s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 3px #ffd166,0 0 4px #ffd166}}
+.door.on{background:#ffd166}
+.idea{margin:14px auto 0;max-width:560px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.95);color:#1f2a24;text-align:left}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:999px;border:0;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.fb{background:#1877f2;color:#fff}.copy{background:#fff;color:#0f4d32}.home{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.note{margin-top:10px;font-size:.85rem;min-height:1.2em;color:#ffe8a3}
+footer{margin:auto 0 18px;font-size:.8rem;opacity:.8}footer a{color:#fff}
+@media (max-width:560px){.doors{grid-template-columns:repeat(6,minmax(0,1fr))}.tile{min-width:70px}.tile b{font-size:1.9rem}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.sleigh,.spark{display:none}}
+</style>
+</head>
+<body>
+<div class="lights" id="lights" aria-hidden="true"></div>
+<div class="sleigh" aria-hidden="true">🛷🦌🦌</div>
+<div id="sparks" aria-hidden="true"></div>
+<main>
+  <svg class="tree" viewBox="0 0 120 150" aria-hidden="true">
+    <rect x="52" y="122" width="16" height="20" rx="3" fill="#8a5a3c"/>
+    <polygon points="60,40 20,126 100,126" fill="#1f7a4d"/><polygon points="60,26 28,96 92,96" fill="#23915a"/><polygon points="60,14 36,66 84,66" fill="#2aa866"/>
+    <path d="M38 60 Q60 72 82 58 M32 92 Q60 106 88 90 M26 120 Q60 132 96 118" stroke="#ffd166" stroke-width="2.5" fill="none" stroke-dasharray="3 4"/>
+    <circle class="b" cx="48" cy="52" r="4.5" fill="#ff4d6d"/><circle class="b" cx="70" cy="46" r="4.5" fill="#4cc9f0" style="animation-delay:.4s"/><circle class="b" cx="44" cy="84" r="4.5" fill="#ffd166" style="animation-delay:.8s"/><circle class="b" cx="76" cy="80" r="4.5" fill="#f72585" style="animation-delay:1.1s"/><circle class="b" cx="58" cy="74" r="4.5" fill="#06d6a0" style="animation-delay:1.5s"/><circle class="b" cx="38" cy="112" r="4.5" fill="#4cc9f0" style="animation-delay:1.9s"/><circle class="b" cx="62" cy="108" r="4.5" fill="#ff4d6d" style="animation-delay:.2s"/><circle class="b" cx="84" cy="112" r="4.5" fill="#ffd166" style="animation-delay:.6s"/>
+    <polygon class="s" points="60,2 63.5,10.5 72,11 65.5,16.5 67.5,25 60,20.5 52.5,25 54.5,16.5 48,11 56.5,10.5" fill="#ffd166"/>
+    <rect x="12" y="128" width="18" height="14" rx="2" fill="#ff4d6d"/><rect x="19" y="128" width="4" height="14" fill="#ffd166"/><rect x="90" y="130" width="20" height="12" rx="2" fill="#4cc9f0"/><rect x="98" y="130" width="4" height="12" fill="#fff"/>
+  </svg>
+  <p class="kicker" id="kicker">Counting down to Christmas</p>
+  <h1 id="title">Christmas is coming!</h1>
+  <div class="tiles" id="tiles" role="timer">
+    <div class="tile"><b id="d">–</b><small id="dl">days</small></div>
+    <div class="tile"><b id="h">–</b><small>hours</small></div>
+    <div class="tile"><b id="m">–</b><small>mins</small></div>
+    <div class="tile"><b id="s">–</b><small>secs</small></div>
+  </div>
+  <p class="verse" id="verse" hidden>“For, this day, is born to you a Saviour, who is Christ the Lord, in the city of David.” — Luke 2:11 (Douay-Rheims)</p>
+  <section class="advent" id="advent" hidden>
+    <h2>🎁 Advent doors — tap today’s door</h2>
+    <div class="doors" id="doors"></div>
+    <p class="idea" id="idea" hidden></p>
+  </section>
+  <div class="btns">
+    <a class="btn fb" id="fb" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.thejamesnz.com%2Fchristmas%2F">Share on Facebook</a>
+    <button class="btn copy" id="copy" type="button">🔗 Copy link</button>
+    <a class="btn home" href="https://www.thejamesnz.com/">🏠 Visit The James NZ</a>
+  </div>
+  <p class="note" id="note" role="status"></p>
+</main>
+<footer>Made with love by <a href="https://www.thejamesnz.com/">The James NZ</a> · Meri Kirihimete!</footer>
+<script>
+(function () {
+  var DOORS = [['⭐','Make a paper star for the window.'],['📖','Read how the angel Gabriel visited Mary (Luke 1:26–38).'],['🎨','Colour a Christmas page together.'],['🍪','Bake biscuits and share some with a neighbour.'],['🕯️','Light a candle and say a short prayer for someone you love.'],['🎁','Put one toy or book aside to give to a family in need.'],['🎶','Sing a Christmas carol in the car or at dinner.'],['🌺','Spot a flowering pōhutukawa — New Zealand’s Christmas tree.'],['✉️','Write a card to a grandparent or a friend far away.'],['🐑','Make a cotton-wool sheep for your nativity scene.'],['🙏','Say thank you for three good things from this year.'],['🎄','Add a homemade decoration to the tree.'],['🚶','Go for a summer evening walk and look at the Christmas lights.'],['🫏','Read about Mary and Joseph’s journey to Bethlehem (Luke 2:1–5).'],['🍓','Make a pavlova or fruit platter with summer berries.'],['🧦','Do a secret kind job for someone at home.'],['🌟','Find the brightest star tonight and remember the Wise Men.'],['📞','Call someone who might be lonely this Christmas.'],['✂️','Cut out paper snowflakes — even in a Kiwi summer!'],['👼','Read the angels’ message to the shepherds (Luke 2:8–14).'],['🏖️','Plan a Christmas picnic spot for the holidays.'],['🥧','Help prepare food for Christmas Day.'],['🎅','Leave a note for Santa (and a carrot for the reindeer).'],['⛪','Christmas Eve! Go to Mass or a carol service together.']];
+  var C = ['#ff4d6d','#ffd166','#06d6a0','#4cc9f0','#f72585'], L = document.getElementById('lights'), i;
+  for (i = 0; i < 18; i++) { var b = document.createElement('i'); b.style.background = b.style.color = C[i % 5]; b.style.animationDelay = (i % 4) * 0.4 + 's'; L.appendChild(b); }
+  var SP = document.getElementById('sparks');
+  [6,18,31,44,57,70,83,95].forEach(function (x, k) { var s = document.createElement('span'); s.className = 'spark'; s.textContent = k % 2 ? '✦' : '✧'; s.style.left = x + '%'; s.style.animationDelay = (k * 1.1) + 's'; SP.appendChild(s); });
+  function $(id) { return document.getElementById(id); }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  var built = false, open = null;
+  function tick() {
+    var now = new Date(), y = now.getFullYear(), m = now.getMonth(), d = now.getDate();
+    var target = (m === 11 && d > 25) ? y + 1 : y;
+    var isDay = m === 11 && d === 25, after = (m === 11 && d > 25) || (m === 0 && d <= 6);
+    var xmas = new Date(target, 11, 25), left = Math.max(0, xmas - now);
+    var sleeps = Math.round((new Date(target, 11, 25) - new Date(y, m, d)) / 864e5);
+    $('kicker').textContent = (isDay || after) ? 'Christmas ' + (after && m === 0 ? y - 1 : y) : 'Counting down to Christmas ' + target;
+    $('title').textContent = isDay ? 'Meri Kirihimete! Merry Christmas! 🎄' : after ? 'Meri Kirihimete! 🌟' : sleeps === 1 ? 'Just 1 more sleep until Christmas! 🎅' : sleeps + ' sleeps until Christmas!';
+    $('tiles').hidden = isDay || after; $('verse').hidden = !(isDay || after);
+    var D = Math.floor(left / 864e5), H = Math.floor(left / 36e5) % 24, M = Math.floor(left / 6e4) % 60, S = Math.floor(left / 1e3) % 60;
+    $('d').textContent = D; $('dl').textContent = D === 1 ? 'day' : 'days'; $('h').textContent = pad(H); $('m').textContent = pad(M);
+    var s = $('s'); s.textContent = pad(S); s.classList.remove('tick'); void s.offsetWidth; s.classList.add('tick');
+    var adv = (m === 11 && d <= 24) ? d : 0;
+    $('advent').hidden = !adv;
+    if (adv && !built) {
+      built = true;
+      DOORS.forEach(function (x, k) {
+        var n = k + 1, btn = document.createElement('button'); btn.type = 'button'; btn.className = 'door' + (n <= adv ? ' open' : '') + (n === adv ? ' today' : '');
+        btn.disabled = n > adv; btn.textContent = n <= adv ? x[0] : n; btn.setAttribute('aria-label', n <= adv ? 'Door ' + n + ': ' + x[1] : 'Door ' + n + ' opens on ' + n + ' December');
+        btn.onclick = function () { var was = open === n; open = was ? null : n; [].forEach.call(document.querySelectorAll('.door'), function (e) { e.classList.remove('on'); }); if (!was) btn.classList.add('on'); $('idea').hidden = was; $('idea').innerHTML = '<strong>' + n + ' December:</strong> ' + x[1]; };
+        $('doors').appendChild(btn);
+      });
+    }
+  }
+  tick(); setInterval(tick, 1000);
+  var url = 'https://www.thejamesnz.com/christmas/';
+  $('copy').onclick = function () {
+    function done() { $('note').textContent = '🔗 Link copied — paste it into a Facebook post or message!'; }
+    if (navigator.share && /Android|iPhone|iPad/i.test(navigator.userAgent)) { navigator.share({ title: 'Countdown to Christmas 🎄', url: url }).catch(function () {}); return; }
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { prompt('Copy this link:', url); }); else prompt('Copy this link:', url);
+  };
+})();
+</script>
+</body>
+</html>
