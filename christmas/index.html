@@ -90,7 +90,7 @@ footer{margin:auto 0 18px;font-size:.8rem;opacity:.8}footer a{color:#fff}
     <p class="idea" id="idea" hidden></p>
   </section>
   <div class="btns">
-    <button class="btn copy" id="copy" type="button">🔗 Copy link</button>
+    <button class="btn copy" id="copy" type="button">📤 Share</button>
     <a class="btn home" href="https://www.thejamesnz.com/">🏠 Visit The James NZ</a>
   </div>
   <p class="note" id="note" role="status"></p>
@@ -144,8 +144,9 @@ footer{margin:auto 0 18px;font-size:.8rem;opacity:.8}footer a{color:#fff}
     }
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, legacy); else legacy();
   }
+  function shareLink(url, onCopied, onFail) { var data = { title: 'Countdown to Christmas 🎄', text: 'How many sleeps until Christmas? 🎄', url: url }; if (navigator.share && (!navigator.canShare || navigator.canShare(data))) { navigator.share(data).catch(function (e) { if (e && e.name !== 'AbortError') copyText(url, onCopied, onFail); }); } else copyText(url, onCopied, onFail); }
   $('copy').onclick = function () {
-    copyText(url, function () { $('note').textContent = '✓ Link copied! Paste it into a message or post.'; $('copy').textContent = '✓ Link copied'; setTimeout(function () { $('copy').textContent = '🔗 Copy link'; }, 2500); }, function () { $('note').textContent = 'Press and hold to copy: ' + url; });
+    shareLink(url, function () { $('note').textContent = '✓ Link copied! Paste it into a message or post.'; }, function () { $('note').textContent = 'Press and hold to copy: ' + url; });
   };
 })();
 </script>
