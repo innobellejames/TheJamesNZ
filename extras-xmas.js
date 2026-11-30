@@ -33,7 +33,7 @@
   ];
   var LIGHTS = ['#ff4d6d', '#ffd166', '#06d6a0', '#4cc9f0', '#f72585', '#ffd166', '#06d6a0', '#ff4d6d', '#4cc9f0', '#ffd166', '#f72585', '#06d6a0', '#ff4d6d', '#4cc9f0'];
 
-  var XURL = 'https://www.thejamesnz.com/christmas/';
+  var XURL = 'https://www.thejamesnz.com/christmas/?v=2';
   function copyText(text, done, fail) {
     function legacy() {
       var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.contentEditable = 'true';
