@@ -279,9 +279,10 @@
           h('p', { className: 'jx-muted' }, 'Pick an age, then play or learn.'),
           h('div', { className: 'jx-age-row', role: 'group', 'aria-label': 'Age' }, AGES.map(function (a) { return h('button', { key: a[0], type: 'button', className: 'jx-age' + (age === a[0] ? ' is-on' : ''), 'aria-pressed': age === a[0], onClick: function () { setAge(a[0]); } }, h('strong', null, AGE_EMO[a[0]] + ' ' + a[1]), h('small', null, a[2])); })),
           h(AgeGuide, { age: age }),
-          h('div', { className: 'jx-cs-tabs', role: 'tablist', 'aria-label': 'Play or learn' },
-            [['play', '🎮 Focus games'], ['learn', '📚 Learn & make']].map(function (x) { return h('button', { key: x[0], type: 'button', role: 'tab', 'aria-selected': view === x[0], className: view === x[0] ? 'is-on' : '', onClick: function () { setView(x[0]); } }, x[1]); })),
-          view === 'play' && h(Arcade, { key: 'arcade-' + age, age: age })),
+          h('div', { className: 'jx-cs-tabs', role: 'tablist', 'aria-label': 'Play, colour or learn' },
+            [['play', '🎮 Focus games'], ['colour', '🖍️ Colouring & activities'], ['learn', '📚 Learn & make']].map(function (x) { return h('button', { key: x[0], type: 'button', role: 'tab', 'aria-selected': view === x[0], className: view === x[0] ? 'is-on' : '', onClick: function () { setView(x[0]); } }, x[1]); })),
+          view === 'play' && h(Arcade, { key: 'arcade-' + age, age: age }),
+          view === 'colour' && JNZX.ColourBook && h(JNZX.ColourBook)),
         view === 'learn' && h('div', { className: 'jx-kids-base' }, h(BaseKids)),
         h('div', { className: 'jx-page jx-page-end' }, h(JNZX.ShareBar, { tab: 'Kids’ learning & activities' })));
     };

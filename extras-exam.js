@@ -1,5 +1,5 @@
-/* The James NZ — Exam English with Mateo (October 2026).
-   Writing and speaking practice for IELTS (Academic and General Training),
+/* The James NZ — Exam English with Mateo (October 2026; PTE added November 2026).
+   Writing and speaking practice for IELTS (Academic and General Training), PTE Academic,
    Cambridge B2 First, C1 Advanced, C2 Proficiency and the New Zealand
    Certificate in English Language (NZCEL). Original tasks, a timer, a live word
    count and instant feedback with an indicative practice score. */
@@ -110,6 +110,24 @@
         { q: 'To what extent should governments regulate the use of artificial sweeteners and sugar in children’s food? Use evidence to support your position.' },
         { q: 'Discuss how remote and hybrid work are changing the way New Zealanders live. Use evidence to evaluate both the benefits and the risks.' }
       ] }
+,
+    { id: 'pte-swt', exam: 'PTE', group: 'PTE Academic', name: 'Writing · Summarize Written Text', kind: 'sentence', mins: 10, min: 5, max: 75, scale: 'pte',
+      how: 'Read the passage, then write ONE sentence (5–75 words) that captures the main idea and the key supporting points. Use a full stop only at the end.',
+      prompts: [
+        { q: 'Summarize the passage in one sentence.', texts: ['Many New Zealand cities are adding cycleways to reduce traffic and pollution. Supporters say safe, separated lanes encourage people who would never ride on busy roads, including children and older adults. Shops near new cycleways often report steady or higher sales because cyclists stop more often than drivers. Critics argue that the lanes remove parking and that weather limits how often people will cycle. However, studies from several cities show that once a connected network is built, the number of trips by bike grows each year.'] },
+        { q: 'Summarize the passage in one sentence.', texts: ['Sleep is not simply rest for the body; it is when the brain sorts and stores what we have learned during the day. Students who sleep seven to nine hours tend to remember new information better than those who stay up late studying. Screens before bed can delay sleep because their light signals to the brain that it is still daytime. Experts therefore recommend a regular bedtime, a cool dark room and putting phones away at least an hour before sleeping.'] },
+        { q: 'Summarize the passage in one sentence.', texts: ['Volunteering brings benefits to both communities and volunteers. Local groups such as food banks, sports clubs and conservation projects depend on unpaid helpers to run their services. At the same time, people who volunteer often report lower stress, stronger friendships and new skills that help them find work. Employers increasingly value volunteer experience on a CV, especially for young people with little paid work history.'] },
+        { q: 'Summarize the passage in one sentence.', texts: ['Online shopping has changed how people buy everyday goods. It saves time and allows customers to compare prices quickly, which is especially useful in rural areas with few shops. However, frequent small deliveries increase packaging waste and traffic from delivery vans. Some retailers now offer click-and-collect points and recyclable packaging to reduce these effects while keeping the convenience customers want.'] }
+      ] },
+    { id: 'pte-we', exam: 'PTE', group: 'PTE Academic', name: 'Writing · Write Essay', kind: 'essay', mins: 20, min: 200, max: 300, scale: 'pte', opinion: true,
+      how: 'Write an argumentative essay of 200–300 words in 20 minutes. Give a clear position, two or three supported points and a short conclusion.',
+      prompts: [
+        { q: 'Some people believe that children should start learning a second language at primary school, while others think it is better to wait until secondary school. Discuss both views and give your opinion.' },
+        { q: 'Working from home has become common in many countries. Do the advantages of working from home outweigh the disadvantages? Support your answer with reasons and examples.' },
+        { q: 'Should governments spend more money on public transport rather than building new roads? Give reasons for your answer and include relevant examples.' },
+        { q: 'Many people now get their news from social media rather than newspapers or television. Is this a positive or negative development?' },
+        { q: 'Some say that tourism brings more problems than benefits to small communities. To what extent do you agree or disagree?' }
+      ] }
   ];
 
   var SPEAK = {
@@ -132,6 +150,17 @@
       ],
       part3: ['Is it important for young people to have a part-time job?', 'How might technology change the way we learn in the future?', 'Do you think people are more stressed now than in the past?', 'What makes a community a good place to live?'] }
   };
+
+  SPEAK.pte = { name: 'PTE Speaking · Respond to a Situation', prep: 20, talk: 40, how: 'Read the situation and prepare for about 20 seconds, then speak for up to 40 seconds. Respond naturally and politely, as if you were really there, and cover what the situation asks.',
+    cards: [
+      ['Your neighbour’s dog barks every night and keeps your baby awake. You meet your neighbour in the street. What do you say?', ['greet them politely', 'explain the problem', 'suggest a solution', 'thank them']],
+      ['You have to miss an important class tomorrow because of a family event. Leave a voice message for your tutor.', ['say who you are', 'explain why you will be absent', 'ask what you will miss', 'offer to catch up']],
+      ['A friend has invited you to their birthday dinner, but you have to work that evening. Call your friend.', ['thank them for the invitation', 'explain why you cannot come', 'suggest another time to celebrate']],
+      ['You bought a jacket online, but it is the wrong size. Call the shop’s customer service.', ['explain what happened', 'ask about exchanging it', 'ask how long it will take']],
+      ['Your manager has asked you to lead a team meeting, but you have never done this before. Talk to a colleague who has.', ['explain the situation', 'ask for advice', 'thank them']],
+      ['You are new to your street and want to start a community clean-up day. Speak to a neighbour.', ['introduce yourself', 'explain your idea', 'invite them to help']]
+    ],
+    part3: ['Summarize Group Discussion: listen to three speakers (up to 3 minutes), then summarise the main points of each speaker and any agreement in about 2 minutes.', 'Describe Image: you get about 25 seconds to study a chart, map or picture, then 40 seconds to describe the main features and give a conclusion.', 'Re-tell Lecture: after listening, retell the key ideas, examples and conclusion in about 40 seconds.', 'Read Aloud and Repeat Sentence: speak at a steady pace, keep going if you make a small mistake, and use natural stress and pauses.'] };
 
   /* ---------------- feedback ---------------- */
   var LINK = {
@@ -170,7 +199,7 @@
     var fix = JNZX._fix ? JNZX._fix(text, kind === 'essay' || kind === 'summary' || kind === 'report' || kind === 'proposal' ? 'academic' : kind === 'letter' || kind === 'email' ? 'email' : 'improve') : { changes: [], tips: [], text: text };
     var errs = (JNZX._expand ? JNZX._expand(fix.changes) : fix.changes).filter(function (c) { return c.from && !/tidied|Extra space|space/i.test(c.why) && !/^(Avoid|Informal|Personal pronoun|Hedge|Intensifier|Filler|Wordy|Contraction|Polish)/i.test(c.why); });
     var contractions = (text.match(/\b\w+(n't|'re|'ll|'ve|'d|’re|’ll|’ve|’d|n’t)\b/gi) || []).length;
-    var formalTask = /essay|summary|report|proposal/.test(kind) || task.scale === 'ielts' && kind !== 'letter';
+    var formalTask = /essay|summary|report|proposal|sentence/.test(kind) || task.scale === 'ielts' && kind !== 'letter';
 
     var notes = [], good = [];
     // ---- 1 task / content
@@ -182,6 +211,13 @@
       if (!/^\s*(dear|hi|hello|kia ora|to whom)/i.test(text)) { s1 -= 0.15; notes.push('✉️ Start with a greeting (e.g. “Dear Mr Smith,” or “Hi Sam,”).'); }
       if (!/(yours (sincerely|faithfully)|kind regards|best wishes|regards|warm regards|ngā mihi|love|cheers|take care|see you soon|thank you for)[\s\S]{0,60}$/i.test(text.trim())) { s1 -= 0.1; notes.push('✉️ Finish with a sign-off (e.g. “Kind regards,” / “Yours sincerely,” and your name).'); }
     }
+    if (kind === 'sentence') {
+      var stops = (text.trim().match(/[.!?](\s|$)/g) || []).length;
+      if (stops > 1) { s1 -= 0.4; notes.push('☝️ Write ONE sentence only — use “and”, “which”, “while” or a semicolon to join ideas instead of extra full stops.'); }
+      else good.push('☝️ One clear sentence — that is exactly what this task needs.');
+      if (!/[.!?]\s*$/.test(text.trim())) { s1 -= 0.1; notes.push('🔚 Finish your sentence with a full stop.'); }
+      if (!/\b(and|while|whereas|although|which|because|but|however|therefore|so)\b/i.test(text)) { s1 -= 0.1; notes.push('🔗 Connect the main idea and the supporting points with words like “and”, “while” or “which”.'); }
+    }
     if (kind === 'chart') {
       if (!/\b(overall|in general|it is clear that|generally|the most striking)\b/i.test(text)) { s1 -= 0.25; notes.push('📊 Add an overview sentence (“Overall, recycling rose for every type of waste…”). It is one of the most important parts of Task 1.'); } else good.push('📊 You included an overview.');
       if (!/\d/.test(text)) { s1 -= 0.2; notes.push('📊 Support your description with figures from the table.'); }
@@ -192,12 +228,12 @@
     if ((kind === 'report' || kind === 'proposal') && paras.filter(function (p) { return countWords(p) <= 6 && !/[.!?]$/.test(p); }).length < 2) { s1 -= 0.1; notes.push('🗂️ Use short headings in a report or proposal (e.g. “Introduction”, “Recommendations”).'); }
     if (task.sources && !/\(\s*[A-Z][A-Za-z-]+(,| et al\.?,?)\s*\d{4}\s*\)|according to [A-Z]/.test(text)) { s1 -= 0.15; notes.push('🔎 Support your argument with sources and cite them, e.g. “(Smith, 2023)”.'); }
     // ---- 2 organisation
-    var s2 = 1, needParas = kind === 'message' ? 2 : kind === 'chart' ? 3 : (kind === 'letter' || kind === 'email') ? 3 : 4;
+    var s2 = 1, needParas = kind === 'sentence' ? 1 : kind === 'message' ? 2 : kind === 'chart' ? 3 : (kind === 'letter' || kind === 'email') ? 3 : 4;
     if (paras.length < needParas) { s2 -= 0.3; notes.push('🧱 Use at least ' + needParas + ' paragraphs (you have ' + paras.length + '). Leave a blank line between them.'); } else good.push('🧱 Clear paragraphs (' + paras.length + ').');
-    if (linkTypes < 3) { s2 -= 0.25; var miss = Object.keys(LINK).filter(function (k) { return !linkFound[k]; }).slice(0, 3); notes.push('🔗 Use a wider range of linking words — try ' + miss.map(function (k) { return k + ' (“' + LINK[k][0] + '”)'; }).join(', ') + '.'); }
+    if (linkTypes < (kind === 'sentence' ? 1 : 3)) { s2 -= 0.25; var miss = Object.keys(LINK).filter(function (k) { return !linkFound[k]; }).slice(0, 3); notes.push('🔗 Use a wider range of linking words — try ' + miss.map(function (k) { return k + ' (“' + LINK[k][0] + '”)'; }).join(', ') + '.'); }
     else good.push('🔗 Good range of linking words: ' + Object.keys(linkFound).map(function (k) { return linkFound[k][0]; }).join(', ') + '.');
     if (linkTotal > Math.max(6, words / 18)) { s2 -= 0.1; notes.push('🔗 Linking words feel overused — let some sentences connect naturally.'); }
-    if (formalTask && kind !== 'chart' && !linkFound.conclusion) { s2 -= 0.1; notes.push('🏁 Signal your conclusion (“In conclusion, …” / “On balance, …”).'); }
+    if (formalTask && kind !== 'chart' && kind !== 'sentence' && !linkFound.conclusion) { s2 -= 0.1; notes.push('🏁 Signal your conclusion (“In conclusion, …” / “On balance, …”).'); }
     // ---- 3 vocabulary
     var guiraud = content.length ? uniq / Math.sqrt(content.length) : 0;
     var s3 = 0.2 + Math.min(0.45, Math.max(0, (guiraud - 4) / 6)) + Math.min(0.2, acad.length * 0.018) + Math.min(0.15, longW / Math.max(1, content.length) * 0.6);
@@ -211,7 +247,7 @@
     var gErr = errs.length - spellErr, rate = words ? gErr / words * 100 : 0;
     var s4 = 0.92 - Math.min(0.6, rate * 0.15) - (words < task.min ? 0.05 : 0);
     if (complex / Math.max(1, sents.length) < 0.3) { s4 -= 0.1; notes.push('🧩 Use more complex sentences — relative clauses (“which…”, “who…”), “although…”, “if…”.'); } else good.push('🧩 Good mix of complex sentences.');
-    if (avg > 32) { s4 -= 0.05; notes.push('✂️ Some sentences are very long (average ' + Math.round(avg) + ' words). Split one or two.'); }
+    if (avg > 32 && kind !== 'sentence') { s4 -= 0.05; notes.push('✂️ Some sentences are very long (average ' + Math.round(avg) + ' words). Split one or two.'); }
     if (avg && avg < 9) { s4 -= 0.08; notes.push('🧵 Sentences are short (average ' + Math.round(avg) + ' words). Join some ideas with “and”, “because”, “which”.'); }
     if (sameStart.length) notes.push('🔁 Many sentences start with “' + sameStart[0] + '”. Vary your openings.');
     if (formalTask && !passive && words > 150) notes.push('🧩 Try one passive sentence for variety (“It is widely believed that…”).');
@@ -232,6 +268,13 @@
       if (words < 120) bands = bands.map(function (b) { return Math.min(b, 6); });
       var overall = half(bands.reduce(function (a, b) { return a + b; }, 0) / 4);
       return { label: 'Band ' + overall.toFixed(1), sub: crit.map(function (c, i) { return [c, String(bands[i])]; }), headline: overall >= 7 ? 'Strong — keep polishing range and accuracy.' : overall >= 6 ? 'Competent — work on the points below to move up.' : 'Building — focus on the first two or three points below.' };
+    }
+    if (task.scale === 'pte') {
+      var pteCrit = task.kind === 'sentence' ? ['Content', 'Form (one sentence, 5–75 words)', 'Grammar', 'Vocabulary'] : ['Content', 'Development, structure & coherence', 'Grammar & linguistic range', 'Vocabulary range'];
+      var pteScore = Math.max(10, Math.min(90, Math.round(10 + 80 * Math.pow(avgS, 1.15))));
+      if (words < task.min) pteScore = Math.min(pteScore, 30);
+      if (task.max && words > task.max * 1.15) pteScore = Math.min(pteScore, 45);
+      return { label: '≈ ' + pteScore + ' / 90', sub: pteCrit.map(function (c, i) { return [c, Math.round(sc[i] * 5) + '/5']; }), headline: pteScore >= 79 ? 'Very strong — keep checking accuracy and range.' : pteScore >= 65 ? 'Good — tighten the points below to push higher.' : pteScore >= 50 ? 'Getting there — focus on the notes below.' : 'Keep practising — start with the first few notes below.' };
     }
     var crit2 = ['Content', 'Communicative Achievement', 'Organisation', 'Language'];
     var marks = [sc[0], (sc[0] + sc[3]) / 2, sc[1], (sc[2] + sc[3]) / 2].map(function (s) { return Math.round(s * 5); });
@@ -256,6 +299,7 @@
     report: ['Introduction — The aim of this report is to …', 'Findings — Most students said …', 'It was found that …', 'A significant number of …', 'Recommendations — I would recommend …', 'In conclusion, …'],
     proposal: ['Purpose — This proposal outlines …', 'Current situation — At present, …', 'Suggestions — One option would be to …', 'Benefits — This would allow …', 'I strongly believe that …', 'I hope you will consider these suggestions.'],
     summary: ['Both writers discuss …', 'The first writer contends that …', 'In contrast, the second writer suggests …', 'While this is a valid point, …', 'I find the second argument more persuasive because …', 'Ultimately, …'],
+    sentence: ['The passage explains that …, and …', 'Although …, the writer argues that …', '… because …, which means that …', 'While … , … ; therefore …'],
     message: ['I’m writing to let you know …', 'Here are a few tips: …', 'First of all, … / Another thing to remember is …', 'It is important because …', 'Thank you for …', 'Please contact me if …']
   };
   var PLAN = {
@@ -268,7 +312,8 @@
     report: ['Heading: Introduction (aim)', 'Heading: Findings 1', 'Heading: Findings 2', 'Heading: Recommendations'],
     proposal: ['Heading: Purpose', 'Heading: Current situation', 'Heading: Suggestions', 'Heading: Benefits / Conclusion'],
     summary: ['Introduction: the shared topic', 'Text 1 key points + your evaluation', 'Text 2 key points + your evaluation', 'Your own view + conclusion'],
-    message: ['Opening / purpose', 'Main point 1', 'Main point 2', 'Closing']
+    message: ['Opening / purpose', 'Main point 1', 'Main point 2', 'Closing'],
+    sentence: ['Find the topic and the writer’s main point', 'Pick the 2–3 key supporting ideas', 'Join them with “and”, “while”, “which” or “because”', 'Check: one sentence, 5–75 words, one full stop at the end']
   };
 
   /* ---------------- components ---------------- */
@@ -306,7 +351,7 @@
     var target = task.max ? task.min + '–' + task.max + ' words' : 'at least ' + task.min + ' words';
     var wc = words < task.min ? 'under' : task.max && words > task.max ? 'over' : 'ok';
     return h('div', { className: 'jx-ex' },
-      h(JNZX.Chips, { label: 'Exam', options: [{ value: 'IELTS', label: '🌏 IELTS' }, { value: 'Cambridge', label: '🎓 Cambridge (B2 · C1 · C2)' }, { value: 'NZCEL', label: '🥝 NZCEL' }], value: exam, onChange: function (v) { setExam(v); var f = EXAMS.find(function (e) { return e.exam === v; }); setTid(f.id); } }),
+      h(JNZX.Chips, { label: 'Exam', options: [{ value: 'IELTS', label: '🌏 IELTS' }, { value: 'PTE', label: '📝 PTE Academic' }, { value: 'Cambridge', label: '🎓 Cambridge (B2 · C1 · C2)' }, { value: 'NZCEL', label: '🥝 NZCEL' }], value: exam, onChange: function (v) { setExam(v); var f = EXAMS.find(function (e) { return e.exam === v; }); setTid(f.id); } }),
       h(JNZX.Chips, { label: 'Task', options: list.map(function (e) { return { value: e.id, label: e.group + ' · ' + e.name }; }), value: task.id, onChange: setTid }),
       h('div', { className: 'jx-card jx-ex-task' },
         h('div', { className: 'jx-ex-taskhead' }, h('p', { className: 'eyebrow' }, task.group.toUpperCase() + ' · ' + task.name.toUpperCase()), h('span', { className: 'jx-ex-pill' }, '⏱ ' + task.mins + ' min · ✍️ ' + target)),
@@ -354,7 +399,7 @@
     }, [phase, which]);
     useEffect(function () { setPhase('ready'); }, [which, ci]);
     return h('div', { className: 'jx-ex' },
-      h(JNZX.Chips, { label: 'Speaking test', options: [{ value: 'ielts', label: '🌏 IELTS Part 2' }, { value: 'cambridge', label: '🎓 Cambridge long turn' }], value: which, onChange: setWhich }),
+      h(JNZX.Chips, { label: 'Speaking test', options: [{ value: 'ielts', label: '🌏 IELTS Part 2' }, { value: 'pte', label: '📝 PTE Respond to a Situation' }, { value: 'cambridge', label: '🎓 Cambridge long turn' }], value: which, onChange: setWhich }),
       h('div', { className: 'jx-card jx-ex-cue' },
         h('p', { className: 'eyebrow' }, d.name.toUpperCase()),
         h('h3', null, card[0]),
@@ -364,11 +409,12 @@
           h('span', { className: 'jx-ex-phase', 'aria-live': 'polite' }, phase === 'ready' ? 'Ready when you are' : phase === 'prep' ? '📝 Prepare · ' + fmt(left) : phase === 'talk' ? '🗣️ Speak now · ' + fmt(left) : '✅ Well done!'),
           phase === 'ready' || phase === 'done' ? h('button', { type: 'button', className: 'primary', onClick: function () { setLeft(d.prep); setPhase('prep'); } }, phase === 'done' ? 'Try again' : '▶ Start') : h('button', { type: 'button', className: 'secondary', onClick: function () { if (phase === 'prep') { setPhase('talk'); setLeft(d.talk); } else setPhase('done'); } }, phase === 'prep' ? 'Start speaking now' : 'Finish'),
           h('button', { type: 'button', className: 'secondary', onClick: function () { setCi(ci + 1); } }, '🔄 Another card'))),
-      h('div', { className: 'jx-card' }, h('strong', null, '💬 Discussion questions'), h('ul', null, d.part3.map(function (x, i) { return h('li', { key: i }, x); })),
+      h('div', { className: 'jx-card' }, h('strong', null, which === 'pte' ? '💬 Other PTE speaking tasks' : '💬 Discussion questions'), h('ul', null, d.part3.map(function (x, i) { return h('li', { key: i }, x); })),
         h('p', { className: 'jx-muted' }, 'Tip: answer, give a reason, add an example — then say what others might think. Record yourself on your phone and listen back for “um”s, speed and clear endings.')));
   }
   var INFO = [
     ['🌏 IELTS', 'Four parts: Listening (about 30 minutes, 40 questions), Reading (60 minutes, 40 questions), Writing (60 minutes: Task 1 at least 150 words, Task 2 at least 250 words) and Speaking (11–14 minutes, three parts). Results are bands from 0 to 9. Writing is marked on task achievement/response, coherence and cohesion, lexical resource, and grammatical range and accuracy. Academic Task 1 describes a chart, table, map or process; General Training Task 1 is a letter.'],
+    ['📝 PTE Academic', 'A computer-based test of about two hours with three parts: Speaking & Writing, Reading and Listening. Scores are on a scale of 10–90 (overall plus Speaking, Writing, Reading and Listening). Since 7 August 2025 there are two extra speaking question types: Summarize Group Discussion and Respond to a Situation. Writing tasks are Summarize Written Text (one sentence of 5–75 words) and Write Essay (200–300 words in 20 minutes). PTE Academic is accepted by Immigration New Zealand and many universities — check the score you need with your organisation.'],
     ['🎓 Cambridge B2 First', 'Reading & Use of English (1 h 15 min), Writing (1 h 20 min, two tasks of 140–190 words: a compulsory essay, then an article, email/letter, report or review), Listening (about 40 min) and Speaking (14 min, with a partner). Scale 160–190: Grade A 180–190, B 173–179, C 160–172.'],
     ['🎓 Cambridge C1 Advanced', 'Reading & Use of English (1 h 30 min), Writing (1 h 30 min, two tasks of 220–260 words: an essay, then a letter/email, proposal, report or review), Listening (about 40 min) and Speaking (15 min). Scale 180–210: Grade A 200–210, B 193–199, C 180–192.'],
     ['🎓 Cambridge C2 Proficiency', 'Reading & Use of English (1 h 30 min), Writing (1 h 30 min: an essay summarising two texts, 240–280 words, then an article, letter, report or review, 280–320 words), Listening (about 40 min) and Speaking (16 min). Scale 200–230: Grade A 220–230, B 213–219, C 200–212.'],
@@ -388,7 +434,7 @@
 
   JNZX.register('x:exam', function ExamPage(props) {
     return h('div', null,
-      JNZX.Header('LEARNING · EXAM ENGLISH', 'Exam English with Mateo.', 'Practise writing and speaking for IELTS, Cambridge B2 First, C1 Advanced, C2 Proficiency and NZCEL — with a timer, a live word count and instant feedback.'),
+      JNZX.Header('LEARNING · EXAM ENGLISH', 'Exam English with Mateo.', 'Practise writing and speaking for IELTS, PTE Academic, Cambridge B2 First, C1 Advanced, C2 Proficiency and NZCEL — with a timer, a live word count and instant feedback.'),
       h(ExamPractice),
       h(JNZX.ShareBar, { tab: props.tab }));
   });

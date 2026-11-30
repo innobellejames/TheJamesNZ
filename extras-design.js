@@ -365,9 +365,17 @@
   }
 
   JNZX.register('x:design', function DesignPage(props) {
+    var lk = useState(function () { return JNZX.inviteFromLink ? JNZX.inviteFromLink() : null; }), linked = lk[0], setLinked = lk[1];
+    var md = JNZX.useStored('jnzx-design-mode', 'static'), mode = md[0], setMode = md[1];
+    if (linked && JNZX.InviteViewer) return h('div', null,
+      JNZX.Header('MODERN & LIFESTYLE · DESIGN STUDIO', 'You’re invited!', 'Someone made this moving invitation for you with The James NZ Design Studio.'),
+      h(JNZX.InviteViewer, { doc: linked, onMake: function () { setLinked(null); setMode('animated'); try { history.replaceState(null, '', location.pathname + location.search + '#section=' + encodeURIComponent('x:design')); } catch (e) {} } }),
+      h(JNZX.ShareBar, { tab: props.tab }));
     return h('div', null,
       JNZX.Header('MODERN & LIFESTYLE · DESIGN STUDIO', 'Make invitations and posters in minutes.', 'Start from a template or a blank page, then change the words, colours, fonts, stickers and photos. Download for printing, share the picture, or send an editable link.'),
-      h(Studio),
+      JNZX.InviteStudio && h('div', { className: 'jx-cs-tabs', role: 'tablist', 'aria-label': 'Design type' },
+        [['static', '🖼️ Posters & cards'], ['animated', '✨ Animated invitations']].map(function (x) { return h('button', { key: x[0], type: 'button', role: 'tab', 'aria-selected': mode === x[0], className: mode === x[0] ? 'is-on' : '', onClick: function () { setMode(x[0]); } }, x[1]); })),
+      mode === 'animated' && JNZX.InviteStudio ? h(JNZX.InviteStudio) : h(Studio),
       h(JNZX.ShareBar, { tab: props.tab }));
   });
   JNZX._design = { template: template, encodeDoc: encodeDoc, decodeDoc: decodeDoc };
