@@ -46,6 +46,7 @@
     }
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, legacy); else legacy();
   }
+  function shareLink(url, onCopied, onFail) { var data = { title: 'Countdown to Christmas 🎄', text: 'How many sleeps until Christmas? 🎄', url: url }; if (navigator.share && (!navigator.canShare || navigator.canShare(data))) { navigator.share(data).catch(function (e) { if (e && e.name !== 'AbortError') copyText(url, onCopied, onFail); }); } else copyText(url, onCopied, onFail); }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function Tree() {
     return h('svg', { className: 'jx-xm-tree', viewBox: '0 0 120 150', 'aria-hidden': true },
@@ -88,7 +89,7 @@
             [[D, D === 1 ? 'day' : 'days'], [pad(H), 'hours'], [pad(M), 'mins'], [pad(S), 'secs']].map(function (t, i) { return h('div', { key: i, className: 'jx-xm-tile' + (i === 3 ? ' is-sec' : '') }, h('b', { key: i === 3 ? S : 'v' }, t[0]), h('small', null, t[1])); })),
           (isDay || after) && h('p', { className: 'jx-xm-msg' }, '“For, this day, is born to you a Saviour, who is Christ the Lord, in the city of David.” — Luke 2:11 (Douay-Rheims)'))),
       h('div', { className: 'jx-xm-share' },
-        h('button', { type: 'button', className: 'jx-xm-copy', onClick: function () { copyText(XURL, function () { setCopied(true); setTimeout(function () { setCopied(false); }, 2500); }, function () { window.prompt('Copy this link:', XURL); }); } }, copied ? '✓ Link copied' : '🔗 Copy link')),
+        h('button', { type: 'button', className: 'jx-xm-copy', onClick: function () { shareLink(XURL, function () { setCopied(true); setTimeout(function () { setCopied(false); }, 2500); }, function () { window.prompt('Copy this link:', XURL); }); } }, copied ? '✓ Link copied' : '📤 Share')),
       advent > 0 && h('div', { className: 'jx-xm-advent' },
         h('p', { className: 'jx-xm-adv-h' }, '🎁 Advent doors — tap today’s door'),
         h('div', { className: 'jx-xm-doors' }, DOORS.map(function (dd, i) {
