@@ -1175,3 +1175,7 @@ main .jx-news .jx-news-ok input{flex:0 0 18px}
 .jx-inv-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .jx-inv-btns button{min-height:44px}
 .jx-inv-msg{margin:4px 0 0;padding:10px 12px;border-radius:12px;background:rgba(31,154,74,.1);border:1px solid rgba(31,154,74,.3)}
+
+.jx-xm-share{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.jx-xm-fb,.jx-xm-copy{display:inline-flex;align-items:center;min-height:42px;padding:8px 16px;border-radius:999px;border:0;font:inherit;font-weight:700;font-size:.9rem;text-decoration:none;cursor:pointer}
+.jx-xm-fb{background:#1877f2;color:#fff!important}.jx-xm-copy{background:#fff;color:#0f4d32}

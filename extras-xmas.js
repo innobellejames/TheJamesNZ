@@ -33,6 +33,7 @@
   ];
   var LIGHTS = ['#ff4d6d', '#ffd166', '#06d6a0', '#4cc9f0', '#f72585', '#ffd166', '#06d6a0', '#ff4d6d', '#4cc9f0', '#ffd166', '#f72585', '#06d6a0', '#ff4d6d', '#4cc9f0'];
 
+  var XURL = 'https://www.thejamesnz.com/christmas/';
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function Tree() {
     return h('svg', { className: 'jx-xm-tree', viewBox: '0 0 120 150', 'aria-hidden': true },
@@ -52,6 +53,7 @@
     var d = new Date(now), y = d.getFullYear(), m = d.getMonth(), day = d.getDate();
     var hide = JNZX.useStored('jnzx-xmas-hide', ''), hidden = hide[0], setHidden = hide[1];
     var dr = useState(null), door = dr[0], setDoor = dr[1];
+    var cp = useState(false), copied = cp[0], setCopied = cp[1];
     var season = (m >= 9) || (m === 0 && day <= 6);
     var seasonYear = m === 0 ? y - 1 : y;
     if (!season || hidden === String(seasonYear)) return null;
@@ -73,6 +75,9 @@
           !isDay && !after && h('div', { className: 'jx-xm-tiles', role: 'timer', 'aria-live': 'off' },
             [[D, D === 1 ? 'day' : 'days'], [pad(H), 'hours'], [pad(M), 'mins'], [pad(S), 'secs']].map(function (t, i) { return h('div', { key: i, className: 'jx-xm-tile' + (i === 3 ? ' is-sec' : '') }, h('b', { key: i === 3 ? S : 'v' }, t[0]), h('small', null, t[1])); })),
           (isDay || after) && h('p', { className: 'jx-xm-msg' }, '“For, this day, is born to you a Saviour, who is Christ the Lord, in the city of David.” — Luke 2:11 (Douay-Rheims)'))),
+      h('div', { className: 'jx-xm-share' },
+        h('a', { className: 'jx-xm-fb', href: 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(XURL), target: '_blank', rel: 'noopener' }, 'Share on Facebook'),
+        h('button', { type: 'button', className: 'jx-xm-copy', onClick: function () { if (navigator.share && /Android|iPhone|iPad/i.test(navigator.userAgent)) { navigator.share({ title: 'Countdown to Christmas 🎄', url: XURL }).catch(function () {}); return; } (navigator.clipboard ? navigator.clipboard.writeText(XURL) : Promise.reject()).then(function () { setCopied(true); setTimeout(function () { setCopied(false); }, 2500); }, function () { window.prompt('Copy this link:', XURL); }); } }, copied ? '✓ Link copied' : '🔗 Copy link')),
       advent > 0 && h('div', { className: 'jx-xm-advent' },
         h('p', { className: 'jx-xm-adv-h' }, '🎁 Advent doors — tap today’s door'),
         h('div', { className: 'jx-xm-doors' }, DOORS.map(function (dd, i) {
