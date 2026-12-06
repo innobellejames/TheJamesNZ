@@ -83,12 +83,15 @@ window.JAMESNZ_WEATHER_FALLBACK=async(name,signal)=>{const response=await fallba
 
 }
 /* The James NZ — GitHub browser-upload edition, 2 October 2026. */
-const __jamesEmbedded = window.THE_JAMES_MEDIA || {};
+/* December 2026: pictures are normal files now (e.g. ./story-pages/x.webp), loaded only when shown.
+   Anything still put into THE_JAMES_MEDIA at runtime (like the QR code) is used as before. */
+window.THE_JAMES_MEDIA = window.THE_JAMES_MEDIA || {};
+const __jamesEmbedded = window.THE_JAMES_MEDIA;
 const __jamesAssetCache = Object.create(null);
 function __jamesAsset(path) {
  if (__jamesAssetCache[path]) return __jamesAssetCache[path];
  const source = __jamesEmbedded[path];
- if (!source) throw new Error('Missing bundled media: ' + path + '. Upload every media-NN.js file from this release.');
+ if (!source || source.slice(0, 5) !== 'data:') return source || path;
  const comma = source.indexOf(',');
  const raw = atob(source.slice(comma + 1));
  const bytes = Uint8Array.from(raw, c => c.charCodeAt(0));
@@ -43782,7 +43785,7 @@ var jH = import_react.createElement;
 var jURL = 'https://www.thejamesnz.com/';
 function jAsset(path){return __jamesAsset(path);}
 function jEscape(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function jData(image){for(const k of Object.keys(__jamesAssetCache))if(__jamesAssetCache[k]===image)return __jamesEmbedded[k];return image;}
+function jData(image){for(const k of Object.keys(__jamesAssetCache))if(__jamesAssetCache[k]===image)return __jamesEmbedded[k];if(typeof image==='string'&&image.slice(0,2)==='./')return new URL(image,location.href).href;return image;}
 function jCredit(s){return String(s||'').replace(/The James NZ\s*[·–-]?\s*original (family story|story|coffee quote|reflection)/gi,'').trim();}
 async function jDrawQR(ctx,x,y,size){const image=new Image();await new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=()=>reject(new Error('QR image could not load.'));image.src=jAsset('./october/website-qr.png');});ctx.save();ctx.imageSmoothingEnabled=false;ctx.drawImage(image,x,y,size,size);ctx.restore();}
 function jDownloadHTML(name,title,body){const qr=__jamesEmbedded['./october/website-qr.png'];const html='<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+jEscape(title)+'</title><style>body{font:19px/1.7 system-ui;color:#17352e;background:#fff9ee;max-width:850px;margin:auto;padding:28px}h1,h2{line-height:1.2}section{break-after:page;margin:30px 0;padding:24px;background:white;border-radius:18px}img.illustration{width:100%;max-height:480px;object-fit:contain}table{width:100%;border-collapse:collapse}th,td{padding:10px;border:1px solid #ccd8ce;text-align:left}svg{width:100%;max-height:480px}footer{display:flex;align-items:center;gap:20px;margin-top:24px}footer img{width:112px;height:112px}a{color:#12644a}@media print{body{padding:0;background:white}section{border-radius:0}}</style><h1>'+jEscape(title)+'</h1>'+body+'<footer><a href="'+jURL+'"><img src="'+qr+'" alt="QR code linking to www.thejamesnz.com"></a><a href="'+jURL+'">www.thejamesnz.com</a></footer></html>';savePhotoFile(new File([html],name+'.html',{type:'text/html'}));}
