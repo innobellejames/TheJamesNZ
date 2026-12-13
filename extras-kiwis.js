@@ -47,7 +47,7 @@
     [39, 'Sir Bill English', '2016–17', 'National', 'born 1961', 'A Southland farmer’s son who was finance minister for eight years before becoming prime minister. He later became a company director.'],
     [40, 'Dame Jacinda Ardern', '2017–23', 'Labour', 'born 1980', 'Became leader at 37 and was the second world leader to give birth while in office. She led New Zealand through the Christchurch mosque attacks, the Whakaari/White Island eruption and the COVID-19 pandemic.'],
     [41, 'Chris Hipkins', '2023', 'Labour', 'born 1978', 'Grew up in the Hutt Valley and had been education and COVID-19 response minister. He was prime minister from January to November 2023 and then became Leader of the Opposition.'],
-    [42, 'Christopher Luxon', '2023 –', 'National', 'born 1970', 'Born in Christchurch and a former chief executive of Air New Zealand. He was sworn in on 27 November 2023 leading a National–ACT–NZ First coalition. After the 7 November 2026 election, talks to form the next government were under way at the time of writing (December 2026).']
+    [42, 'Christopher Luxon', '2023 –', 'National', 'born 1970', 'Born in Christchurch and a former chief executive of Air New Zealand. He was sworn in on 27 November 2023 leading a National–ACT–NZ First coalition. After the 7 November 2026 election he stayed on as caretaker Prime Minister while National negotiated with ACT, NZ First and Opportunity to form the next government (as at 7 December 2026).']
   ];
   var ERAS = [['All', 0, 99], ['Colony 1856–1890', 1, 13], ['Liberal & Reform 1891–1935', 14, 22], ['1935–1984', 23, 31], ['1984 – today', 32, 99]];
   var PARTY_COL = { 'Liberal': '#c0392b', 'Liberal / United': '#c0392b', 'Reform': '#2e5aa8', 'United / Coalition': '#7a5195', 'Labour': '#d62828', 'National': '#1d4ed8', '—': '#6b7280' };
@@ -113,7 +113,7 @@
               h('p', null, p[5])));
         })),
         !list.length && h('p', { className: 'jx-muted' }, 'No prime ministers match that search.'),
-        h('p', { className: 'small-note' }, 'Written by The James NZ as a family-friendly summary. Sources: Department of the Prime Minister and Cabinet and Te Ara – the Encyclopedia of New Zealand.')),
+        h('p', { className: 'small-note' }, 'Updated 7 December 2026. Written by The James NZ as a family-friendly summary. Sources: Department of the Prime Minister and Cabinet and Te Ara – the Encyclopedia of New Zealand.')),
       h(JNZX.ShareBar, { tab: props.tab }));
   }
 
@@ -135,7 +135,7 @@
               h('span', { className: 'jx-kw-chev', 'aria-hidden': true }, isOpen ? '−' : '+')),
             isOpen && h('p', { className: 'jx-kw-story' }, f[4]));
         })),
-        h('p', { className: 'small-note' }, 'Short stories written by The James NZ for families. Know a Kiwi who should be here? Let us know.')),
+        h('p', { className: 'small-note' }, 'Updated 7 December 2026. Short stories written by The James NZ for families. Know a Kiwi who should be here? Let us know.')),
       h(JNZX.ShareBar, { tab: props.tab }));
   }
 

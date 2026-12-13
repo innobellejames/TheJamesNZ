@@ -170,7 +170,7 @@
       h('p', null, 'Questions cover New Zealand laws and rights, voting and democracy, the system of government, and travel to and from New Zealand, plus a little history. Each test picks 20 questions at random from a bank of ' + Q.length + '.'),
       best[0] != null && h('p', { className: 'jx-muted' }, 'Your best score so far: ' + best[0] + ' / 20'),
       h('button', { type: 'button', className: 'primary jx-cit-start', onClick: start }, '▶ Start the practice test'),
-      h('p', { className: 'small-note' }, 'This is a free practice test written by The James NZ — not the official test. The Department of Internal Affairs has announced a 20-question multiple-choice citizenship test with a 75% pass mark, planned from late 2027; its official study resources and time limit will be published by the Department.'));
+      h('p', { className: 'small-note' }, 'Updated 7 December 2026. This is a free practice test written by The James NZ — not the official test. The Department of Internal Affairs has announced a 20-question multiple-choice citizenship test with a 75% pass mark, planned from late 2027; its official study resources and time limit will be published by the Department.'));
     if (stage === 'test') {
       var t = test[cur], q = Q[t.qi], answered = Object.keys(ans).length;
       return h('div', { className: 'jx-cit' },

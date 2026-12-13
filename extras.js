@@ -724,6 +724,15 @@
     'x:public-holidays': ['./story-pages/story-12-middle.webp', 'NZ public holidays for any year.'],
     'x:jobs': ['./story-pages/story-29-begin.webp', 'Trusted NZ job sites and career help.']
   };
+  var POPULAR = {
+    'Everyday Joy': ['Inspiration', 'Coffee corner', 'Workouts'],
+    'Kiwi Adventures': ['x:citizenship', 'Weather & OOTD', 'x:famous'],
+    'Family Together': ['Reading nook', 'x:holidays', 'Homemade recipes'],
+    'Learning': ['Kids’ learning & activities', 'x:exam', 'Languages'],
+    'Faith & Hope': ['Today’s prayer', 'Bible & Gospel', 'How to pray the rosary'],
+    'Modern & Lifestyle': ['x:design', 'Budget tracker', 'x:shortcuts'],
+    'Community': ['How to use this website', 'x:public-holidays', 'x:jobs']
+  };
   var TILE = ['#e8f3ee', '#fdeee4', '#e8f0fb', '#f3ecfb', '#fff6d9', '#fde9ee', '#e6f6f6'];
   function GroupLanding(props) {
     var title = props.tab.slice(6);
@@ -769,6 +778,7 @@
       h('div', { className: 'mk-tools' },
         h('nav', { className: 'mk-pills', 'aria-label': title + ' sections' }, sections.map(function (sec, si) { return h('button', { key: si, type: 'button', onClick: function () { setQ(''); setTimeout(function () { var el = document.getElementById('jx-shop-' + si); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 30); } }, sec.heading); })),
         h(JNZX.Search, { value: qq, onChange: setQ, placeholder: 'Search ' + items.length + ' topics in ' + title })),
+      !found && (function () { var pop = (POPULAR[title] || []).map(function (n) { return items.find(function (it) { return it.name === n; }); }).filter(Boolean); return pop.length ? h('section', { className: 'mk-sec jx-popular' }, h('span', { className: 'mk-label' }, '⭐ POPULAR'), h('h2', { className: 'mk-h2' }, 'Most loved in ' + title), h('div', { className: 'mk-grid' }, pop.map(function (it, i) { return mcard(it, i); }))) : null; })(),
       found ? h('section', { className: 'mk-sec' }, h('span', { className: 'mk-label' }, 'SEARCH RESULTS'), h('h2', { className: 'mk-h2' }, found.length + ' topic' + (found.length === 1 ? '' : 's') + ' found'), h('div', { className: 'mk-grid' }, found.map(function (it, i) { return mcard(it, i); })))
         : sections.map(function (sec, si) {
           return h('section', { key: si, id: 'jx-shop-' + si, className: 'mk-sec' },
@@ -796,12 +806,30 @@
       h(ShareBar, { tab: props.tab }));
   });
 
+  /* slug (from ?p=) → section name */
+  JNZX.slugToTab = function (slug) {
+    var found = null;
+    GROUPS.forEach(function (g) {
+      [{ name: 'group:' + g.title }].concat(g.items).forEach(function (it) {
+        if (found || !it || !it.name) return;
+        var u = JNZX.pageUrl(it.name), m = u.match(/[?&]p=([^#&]+)/);
+        if (m && m[1] === slug) found = it.name === 'Ask Mateo' ? 'Mateo · AI friend' : it.name;
+      });
+    });
+    return found;
+  };
   /* Hidden routes still open from links */
   var prevInitial = cInitialSection;
   cInitialSection = function () {
     try {
       var p = new URLSearchParams(cLocationHash().slice(1)), sec = p.get('section');
       if (sec && (sec.indexOf('group:') === 0 && GROUPS.some(function (g) { return 'group:' + g.title === sec; }) || pages[sec])) return sec;
+      if (!sec) {
+        /* ?p=slug on its own (search engines, sitemap) opens that section too */
+        var slug = new URLSearchParams(location.search).get('p');
+        var found = slug && slug !== 'home' ? JNZX.slugToTab(slug) : null;
+        if (found) return found;
+      }
     } catch (e) {}
     return prevInitial();
   };

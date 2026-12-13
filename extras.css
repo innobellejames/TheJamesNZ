@@ -1179,3 +1179,17 @@ main .jx-news .jx-news-ok input{flex:0 0 18px}
 .jx-xm-share{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .jx-xm-fb,.jx-xm-copy{display:inline-flex;align-items:center;min-height:42px;padding:8px 16px;border-radius:999px;border:0;font:inherit;font-weight:700;font-size:.9rem;text-decoration:none;cursor:pointer}
 .jx-xm-fb{background:#1877f2;color:#fff!important}.jx-xm-copy{background:#fff;color:#0f4d32}
+
+/* Home › Start here strip + group Popular rows (Dec 2026) */
+.jx-start{margin:6px 0 22px}
+.jx-start-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.jx-start-head h2{margin:0;font-size:1.35rem}
+.jx-start-head span{color:var(--jx-muted,#667);font-size:.9rem}
+.jx-start-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:820px){.jx-start-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.jx-start-card{display:flex;align-items:center;gap:12px;min-height:72px;padding:12px 14px;border-radius:16px;border:1px solid var(--jx-line);background:var(--jx-card);color:var(--jx-ink);font:inherit;text-align:left;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.jx-start-card:hover,.jx-start-card:focus-visible{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.1)}
+.jx-start-emo{font-size:1.8rem;flex:0 0 auto}
+.jx-start-txt strong{display:block;font-size:.98rem}
+.jx-start-txt small{display:block;color:var(--jx-muted,#667);font-size:.8rem;margin-top:2px}
+.jx-popular .mk-label{background:#fff3cd;color:#7a5b00}
