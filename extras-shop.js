@@ -103,7 +103,7 @@
     var contact = mail ? h('a', { href: 'mailto:' + mail }, mail) : 'the contact details on our About Us page';
     function S(t) { return h('h2', null, t); }
     return h('div', { className: 'jx-page jx-legal' },
-      JNZX.Header('COMMUNITY · GOOD TO KNOW', 'Privacy & Terms.', 'How The James NZ looks after your information, and the terms for using our website. Last updated November 2026.'),
+      JNZX.Header('COMMUNITY · GOOD TO KNOW', 'Privacy & Terms.', 'How The James NZ looks after your information, and the terms for using our website. Last updated December 2026.'),
       h('section', { className: 'jx-card' },
         S('Who we are'),
         h('p', null, 'The James NZ (www.thejamesnz.com) is a family-run website based in Aotearoa New Zealand. For any privacy question or request, contact us using ', contact, '.'),
@@ -117,6 +117,13 @@
         S('Analytics, advertising and cookies'),
         h('p', null, 'We use Google Analytics to understand how many people visit and which pages they use, so we can improve the site. It uses cookies and collects information such as your approximate location, device and the pages you view; it does not tell us who you are. You can opt out with the ', h('a', { href: 'https://tools.google.com/dlpage/gaoptout', target: '_blank', rel: 'noopener' }, 'Google Analytics opt-out add-on'), '.'),
         h('p', null, 'We use Google AdSense to show ads, which helps keep The James NZ free. Google and its partners use cookies to show ads based on your visits to this and other websites. You can turn off personalised ads at ', h('a', { href: 'https://adssettings.google.com', target: '_blank', rel: 'noopener' }, 'Google Ad Settings'), ', and read how Google uses information at ', h('a', { href: 'https://policies.google.com/technologies/partner-sites', target: '_blank', rel: 'noopener' }, 'policies.google.com'), '.'),
+        h('p', null, 'When you first visit from the UK, the European Economic Area or Switzerland, Google shows a consent message so you can choose whether ads and measurement use cookies. Visitors elsewhere, including New Zealand, can still turn off personalised ads at any time. To change your choice later, use the button below.'),
+        h('p', null, h('button', { type: 'button', className: 'jx-buy', onClick: function () {
+          try {
+            if (window.googlefc && window.googlefc.callbackQueue) { window.googlefc.callbackQueue.push(window.googlefc.showRevocationMessage); return; }
+          } catch (e) {}
+          window.open('https://adssettings.google.com', '_blank', 'noopener');
+        } }, 'Privacy & cookie settings')),
         S('Your rights'),
         h('p', null, 'Under the Privacy Act 2020 you can ask to see the personal information we hold about you and ask us to correct it. Contact us using ', contact, '. If you’re not happy with our response, you can contact the Office of the Privacy Commissioner at privacy.org.nz.'),
         S('Children'),
