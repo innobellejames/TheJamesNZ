@@ -20,6 +20,22 @@
   ];
   var ORD = ['1st', '2nd', '3rd', '4th'];
   var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var AURL = 'https://www.thejamesnz.com/advent/?v=1';
+  function copyText(text, done, fail) {
+    function legacy() {
+      var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px';
+      document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+      ta.remove(); ok ? done() : fail();
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, legacy); else legacy();
+  }
+  function shareLink(onCopied, onFail) {
+    var data = { title: 'Advent Wreath 🕯️', text: 'Light a candle with us this Advent 🕯️', url: AURL };
+    if (navigator.share && (!navigator.canShare || navigator.canShare(data))) navigator.share(data).catch(function (e) { if (e && e.name !== 'AbortError') copyText(AURL, onCopied, onFail); });
+    else copyText(AURL, onCopied, onFail);
+  }
 
   /* Today's date in New Zealand as a plain y/m/d number (yyyymmdd). */
   function nzToday() {
@@ -86,6 +102,7 @@
     var t = useState(nzToday()), today = t[0], setToday = t[1];
     useEffect(function () { var id = setInterval(function () { setToday(nzToday()); }, 60000); return function () { clearInterval(id); }; }, []);
     var hide = JNZX.useStored('jnzx-advent-hide', ''), hidden = hide[0], setHidden = hide[1];
+    var cp = useState(false), copied = cp[0], setCopied = cp[1];
     var s = season(today), k = key(today);
     if (k < key(s.start) || k > key(s.end) || hidden === String(s.year)) return null;
     var lit = s.lights.map(function (d) { return k >= key(d); });
@@ -111,6 +128,8 @@
           h('small', null, i === 4 ? 'Christmas Eve' : ORD[i] + ' Sunday'),
           h('span', null, lit[i] ? '🕯️ Lit' : label(d)));
       })),
+      h('div', { className: 'jx-xm-share jx-adv-share' },
+        h('button', { type: 'button', className: 'jx-xm-copy jx-adv-copy', onClick: function () { shareLink(function () { setCopied(true); setTimeout(function () { setCopied(false); }, 2500); }, function () { window.prompt('Copy this link:', AURL); }); } }, copied ? '✓ Link copied' : '📤 Share')),
       h('p', { className: 'jx-adv-foot' }, 'Three purple candles for prayer and waiting, one rose candle for joy, and the white Christ candle for Christmas. Meanings follow the common Catholic tradition; some churches use a different order.'));
   }
 

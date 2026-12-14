@@ -1216,6 +1216,8 @@ main .jx-news .jx-news-ok input{flex:0 0 18px}
 .jx-adv-tile span{font-size:.75rem;opacity:.9}
 .jx-adv-tile.is-now{background:#fff8e7;color:#2a1752;box-shadow:0 0 0 3px #ffd166;animation:jxXmGlow 1.8s ease-in-out infinite}
 .jx-adv-foot{position:relative;margin:12px 0 0;font-size:.78rem;opacity:.8}
+html[data-reading-theme="dark"] .jx-adv-copy{background:#fff!important;color:#2a1752!important}
+.jx-adv-copy{color:#2a1752}
 html[data-reading-theme="dark"] .jx-adv-tile.is-now,html[data-reading-theme="dark"] .jx-adv-tile.is-now *{color:#2a1752!important}
 @media (max-width:640px){.jx-adv-main{flex-direction:column;text-align:center}.jx-adv-wreath{flex-basis:auto;width:210px}.jx-adv-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){.jx-adv *,.jx-adv{animation:none!important}.jx-adv-sparkles{display:none}}

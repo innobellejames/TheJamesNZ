@@ -115,6 +115,7 @@
     for (var i = 0; i < imgs.length; i++) fixImg(imgs[i]);
     updateHead();
     try { owners(); } catch (e) {}
+    try { document.querySelectorAll('[aria-label="Mateo · AI friend"]').forEach(function (n) { n.setAttribute('aria-label', 'Ask Mateo'); }); } catch (e) {}
   }
   function schedule() { if (!pending) { pending = true; setTimeout(sweep, 150); } }
   try {
