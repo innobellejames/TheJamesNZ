@@ -1219,3 +1219,19 @@ main .jx-news .jx-news-ok input{flex:0 0 18px}
 html[data-reading-theme="dark"] .jx-adv-tile.is-now,html[data-reading-theme="dark"] .jx-adv-tile.is-now *{color:#2a1752!important}
 @media (max-width:640px){.jx-adv-main{flex-direction:column;text-align:center}.jx-adv-wreath{flex-basis:auto;width:210px}.jx-adv-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){.jx-adv *,.jx-adv{animation:none!important}.jx-adv-sparkles{display:none}}
+
+/* Builders and owners (LinkedIn) */
+.jx-owners{margin:6px 0 0;font-size:.85rem;opacity:.9}
+.jx-owners a{color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600}
+.jx-owners-card{margin:18px 0;padding:18px 20px;border-radius:20px;border:1px solid rgba(10,102,194,.25);background:rgba(10,102,194,.06)}
+.jx-owners-card h2{margin:0 0 6px;font-size:1.25rem}
+.jx-owners-card p{margin:0 0 12px}
+.jx-owners-card ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.jx-owners-link{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:#fff;border:1px solid rgba(0,0,0,.08);color:#1d2226;text-decoration:none}
+.jx-owners-link:hover,.jx-owners-link:focus-visible{border-color:#0a66c2;box-shadow:0 0 0 2px rgba(10,102,194,.25)}
+.jx-owners-in{grid-row:1/3;width:36px;height:36px;border-radius:8px;background:#0a66c2;color:#fff!important;font:700 1.15rem/36px Arial,sans-serif;text-align:center}
+.jx-owners-link b{font-size:1rem;color:#1d2226}
+.jx-owners-link small{font-size:.78rem;color:#56687a}
+html[data-reading-theme="dark"] .jx-owners-link{background:#1f2326;border-color:rgba(255,255,255,.12)}
+html[data-reading-theme="dark"] .jx-owners-link b{color:#f6f6f6!important}
+html[data-reading-theme="dark"] .jx-owners-link small{color:#b9c3cc!important}

@@ -63,12 +63,58 @@
       img.setAttribute('alt', t);
     }
   }
+
+  /* Builders and owners: LinkedIn links in the footer on every page and a card on About Us. */
+  var OWNERS = [
+    ['Belle James', 'https://www.linkedin.com/in/belle-james-68676590'],
+    ['Sijoy James', 'https://www.linkedin.com/in/sijoy-james-b6390573']
+  ];
+  function ownerLink(o) {
+    var a = document.createElement('a');
+    a.href = o[1]; a.target = '_blank'; a.rel = 'noopener noreferrer author';
+    a.textContent = o[0]; a.setAttribute('aria-label', o[0] + ' on LinkedIn (opens in a new tab)');
+    return a;
+  }
+  function owners() {
+    var f = document.querySelector('footer.page-footer');
+    if (f && !f.querySelector('.jx-owners')) {
+      var p = document.createElement('p'); p.className = 'jx-owners';
+      p.append('Built and owned by ', ownerLink(OWNERS[0]), ' and ', ownerLink(OWNERS[1]), ' · LinkedIn');
+      f.appendChild(p);
+    }
+    var onAbout = /^About Us\b/i.test(document.title) || /section=About(%20|\+| )us/i.test(location.hash) || /[?&]p=about-us\b/i.test(location.search);
+    var old = document.querySelector('.jx-owners-card');
+    if (!onAbout) { if (old) old.remove(); return; }
+    if (old) {
+      var prev = old.previousElementSibling;
+      if (prev && /independent family website/i.test(prev.textContent) && document.body.contains(prev)) return;
+      old.remove();
+    }
+    var ps = document.querySelectorAll('main p, .page p'), anchor = null;
+    for (var i = 0; i < ps.length; i++) if (/independent family website/i.test(ps[i].textContent)) { anchor = ps[i]; break; }
+    if (!anchor || !anchor.parentNode) return;
+    var card = document.createElement('section'); card.className = 'jx-owners-card'; card.setAttribute('aria-label', 'Builders and owners');
+    var h = document.createElement('h2'); h.textContent = 'The people behind The James NZ';
+    var intro = document.createElement('p'); intro.textContent = 'The James NZ is built and owned by Belle and Sijoy James. Connect with us on LinkedIn.';
+    var list = document.createElement('ul');
+    OWNERS.forEach(function (o) {
+      var li = document.createElement('li'), a = ownerLink(o), sm = document.createElement('small');
+      a.className = 'jx-owners-link'; a.textContent = '';
+      var badge = document.createElement('span'); badge.className = 'jx-owners-in'; badge.setAttribute('aria-hidden', 'true'); badge.textContent = 'in';
+      var nm = document.createElement('b'); nm.textContent = o[0];
+      sm.textContent = 'Builder and owner · LinkedIn profile';
+      a.append(badge, nm, sm); li.appendChild(a); list.appendChild(li);
+    });
+    card.append(h, intro, list);
+    anchor.parentNode.insertBefore(card, anchor.nextSibling);
+  }
   var pending = false;
   function sweep() {
     pending = false;
     var imgs = document.images;
     for (var i = 0; i < imgs.length; i++) fixImg(imgs[i]);
     updateHead();
+    try { owners(); } catch (e) {}
   }
   function schedule() { if (!pending) { pending = true; setTimeout(sweep, 150); } }
   try {
