@@ -66,8 +66,8 @@
 
   /* Builders and owners: LinkedIn links in the footer on every page and a card on About Us. */
   var OWNERS = [
-    ['Belle James', 'https://www.linkedin.com/in/belle-james-68676590'],
-    ['Sijoy James', 'https://www.linkedin.com/in/sijoy-james-b6390573']
+    ['Sijoy James', 'https://www.linkedin.com/in/sijoy-james-b6390573'],
+    ['Belle James', 'https://www.linkedin.com/in/belle-james-68676590']
   ];
   function ownerLink(o) {
     var a = document.createElement('a');
@@ -95,7 +95,7 @@
     if (!anchor || !anchor.parentNode) return;
     var card = document.createElement('section'); card.className = 'jx-owners-card'; card.setAttribute('aria-label', 'Builders and owners');
     var h = document.createElement('h2'); h.textContent = 'The people behind The James NZ';
-    var intro = document.createElement('p'); intro.textContent = 'The James NZ is built and owned by Belle and Sijoy James. Connect with us on LinkedIn.';
+    var intro = document.createElement('p'); intro.textContent = 'The James NZ is built and owned by Sijoy and Belle James. Connect with us on LinkedIn.';
     var list = document.createElement('ul');
     OWNERS.forEach(function (o) {
       var li = document.createElement('li'), a = ownerLink(o), sm = document.createElement('small');
