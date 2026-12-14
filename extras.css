@@ -1193,3 +1193,28 @@ main .jx-news .jx-news-ok input{flex:0 0 18px}
 .jx-start-txt strong{display:block;font-size:.98rem}
 .jx-start-txt small{display:block;color:var(--jx-muted,#667);font-size:.8rem;margin-top:2px}
 .jx-popular .mk-label{background:#fff3cd;color:#7a5b00}
+
+/* Faith & Hope › Advent wreath (Dec 2026) — styled like the Home countdown */
+.jx-adv{position:relative;overflow:hidden;margin:10px 0 22px;padding:26px 22px 18px;border-radius:24px;color:#fff;background:radial-gradient(circle at 82% 12%,rgba(241,155,189,.45) 0,transparent 45%),linear-gradient(135deg,#2a1752 0%,#4b2a86 50%,#7a2a5a 100%);box-shadow:0 12px 30px rgba(42,23,82,.3)}
+.jx-adv .jx-xm-x{top:14px}
+.jx-adv-sparkles span{position:absolute;top:-10px;color:#ffe9b0;font-size:.85rem;opacity:0;animation:jxXmFall 9s linear infinite}
+.jx-adv-main{position:relative;display:flex;gap:18px;align-items:center}
+.jx-adv-wreath{flex:0 0 230px;width:230px;height:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.3))}
+.jx-adv-flame{transform-box:fill-box;transform-origin:50% 100%;animation:jxAdvFlame 1.5s ease-in-out infinite alternate}
+@keyframes jxAdvFlame{0%{transform:scale(1,1) rotate(-3deg)}50%{transform:scale(.9,1.1) rotate(3deg)}100%{transform:scale(1.05,.94) rotate(-1deg)}}
+.jx-adv-berry{animation:jxXmTwinkle 2.6s ease-in-out infinite}
+.jx-adv-text{flex:1;min-width:0}
+.jx-adv-kicker{margin:0;text-transform:uppercase;letter-spacing:.12em;font-size:.72rem;font-weight:700;color:#ffd9ea}
+.jx-adv h2{margin:4px 0 10px;font-family:'Playfair Display',Georgia,serif;font-size:clamp(1.35rem,3.6vw,2rem);line-height:1.15;color:#fff}
+.jx-adv-msg{margin:0;font-style:italic;opacity:.95;line-height:1.5}
+.jx-adv-tiles{position:relative;list-style:none;margin:16px 0 0;padding:12px 0 0;border-top:1px dashed rgba(255,255,255,.3);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.jx-adv-tile{display:grid;justify-items:center;gap:2px;padding:8px 6px;border-radius:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);text-align:center}
+.jx-adv-tile i{display:block;width:12px;height:22px;border-radius:3px;border:1px solid;margin-bottom:2px;opacity:.55}
+.jx-adv-tile.is-lit i{opacity:1;box-shadow:0 -6px 10px -2px #ffd166}
+.jx-adv-tile b{font-size:1rem}
+.jx-adv-tile small{font-size:.66rem;text-transform:uppercase;letter-spacing:.06em;opacity:.85}
+.jx-adv-tile span{font-size:.75rem;opacity:.9}
+.jx-adv-tile.is-now{background:#fff8e7;color:#2a1752;box-shadow:0 0 0 3px #ffd166;animation:jxXmGlow 1.8s ease-in-out infinite}
+.jx-adv-foot{position:relative;margin:12px 0 0;font-size:.78rem;opacity:.8}
+@media (max-width:640px){.jx-adv-main{flex-direction:column;text-align:center}.jx-adv-wreath{flex-basis:auto;width:210px}.jx-adv-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.jx-adv *,.jx-adv{animation:none!important}.jx-adv-sparkles{display:none}}

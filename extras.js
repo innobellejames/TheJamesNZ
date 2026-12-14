@@ -775,6 +775,7 @@
         h('div', { className: 'mk-hero-actions' },
           first && h('button', { type: 'button', className: 'mk-btn', onClick: function () { props.navigate(first.name); } }, 'Start with ' + (first.displayName || first.name) + ' →'),
           h('span', { className: 'mk-hero-count' }, items.length + ' topics'))),
+      title === 'Faith & Hope' && JNZX.AdventWreath && h(JNZX.AdventWreath),
       h('div', { className: 'mk-tools' },
         h('nav', { className: 'mk-pills', 'aria-label': title + ' sections' }, sections.map(function (sec, si) { return h('button', { key: si, type: 'button', onClick: function () { setQ(''); setTimeout(function () { var el = document.getElementById('jx-shop-' + si); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 30); } }, sec.heading); })),
         h(JNZX.Search, { value: qq, onChange: setQ, placeholder: 'Search ' + items.length + ' topics in ' + title })),
