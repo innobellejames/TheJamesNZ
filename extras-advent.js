@@ -94,7 +94,7 @@
     if (n === 0) { kicker = 'Advent wreath · Advent is coming'; title = 'Advent begins ' + label(s.lights[0]); msg = 'Each Sunday of Advent we light one more candle as we prepare our hearts for Christmas.'; }
     else if (n < 5) { kicker = 'Advent wreath · ' + ORD[n - 1] + ' week of Advent'; title = ['One candle', 'Two candles', 'Three candles', 'Four candles'][n - 1] + ' lit · ' + cur.name; msg = cur.note; }
     else { kicker = 'Advent wreath · Christmas season'; title = 'All five candles lit · Christ is born'; msg = CANDLES[4].note; }
-    return h('section', { className: 'jx-adv', 'aria-label': 'Advent wreath' },
+    return h('section', { className: 'jx-adv jx-keep-colour', 'aria-label': 'Advent wreath' },
       h('div', { className: 'jx-adv-sparkles', 'aria-hidden': true }, ['✦', '✧', '★', '✦', '✧', '✦', '★', '✧'].map(function (c, i) { return h('span', { key: i, style: { left: (6 + i * 12) + '%', animationDelay: (i * 1.1) + 's' } }, c); })),
       h('button', { type: 'button', className: 'jx-xm-x', 'aria-label': 'Hide the Advent wreath', onClick: function () { setHidden(String(s.year)); } }, '×'),
       h('div', { className: 'jx-adv-main' },
