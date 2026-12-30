@@ -1,7 +1,7 @@
 /* The James NZ — Faith & Hope › Advent wreath (December 2026).
    Lights one more candle on each Sunday of Advent (New Zealand date) and the white
    Christ candle from Christmas Eve, with a short note on what each candle means.
-   Shows from the week before Advent until the Baptism of the Lord, then hides until next Advent. */
+   Shows from 1 to 25 December (New Zealand date), then hides until next December. */
 (function () {
   'use strict';
   var R = import_react, h = jH, useState = R.useState, useEffect = R.useEffect;
@@ -104,7 +104,7 @@
     var hide = JNZX.useStored('jnzx-advent-hide', ''), hidden = hide[0], setHidden = hide[1];
     var cp = useState(false), copied = cp[0], setCopied = cp[1];
     var s = season(today), k = key(today);
-    if (k < key(s.start) || k > key(s.end) || hidden === String(s.year)) return null;
+    if (today.getMonth() !== 11 || today.getDate() > 25 || hidden === String(s.year)) return null;
     var lit = s.lights.map(function (d) { return k >= key(d); });
     var n = lit.filter(Boolean).length, cur = n ? CANDLES[n - 1] : null;
     var kicker, title, msg;

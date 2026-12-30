@@ -1,5 +1,5 @@
 /* The James NZ — Home › cute countdown to Christmas (December 2026).
-   Shows from 1 October to 6 January: live countdown, twinkling tree, fairy lights,
+   Shows from 1 to 25 December (then hides until next December): live countdown, twinkling tree, fairy lights,
    Santa's sleigh and a 24-door advent calendar with a little family idea each day. */
 (function () {
   'use strict';
@@ -67,8 +67,8 @@
     var hide = JNZX.useStored('jnzx-xmas-hide', ''), hidden = hide[0], setHidden = hide[1];
     var dr = useState(null), door = dr[0], setDoor = dr[1];
     var cp = useState(false), copied = cp[0], setCopied = cp[1];
-    var season = (m >= 9) || (m === 0 && day <= 6);
-    var seasonYear = m === 0 ? y - 1 : y;
+    var season = m === 11 && day <= 25;
+    var seasonYear = y;
     if (!season || hidden === String(seasonYear)) return null;
     var xmas = new Date(seasonYear, 11, 25), isDay = m === 11 && day === 25, after = (m === 11 && day > 25) || m === 0;
     var left = Math.max(0, xmas.getTime() - now), D = Math.floor(left / 864e5), H = Math.floor(left / 36e5) % 24, M = Math.floor(left / 6e4) % 60, S = Math.floor(left / 1e3) % 60;
