@@ -1237,3 +1237,19 @@ html[data-reading-theme="dark"] .jx-adv-tile.is-now,html[data-reading-theme="dar
 html[data-reading-theme="dark"] .jx-owners-link{background:#1f2326;border-color:rgba(255,255,255,.12)}
 html[data-reading-theme="dark"] .jx-owners-link b{color:#f6f6f6!important}
 html[data-reading-theme="dark"] .jx-owners-link small{color:#b9c3cc!important}
+/* Home › New Year countdown (Dec 2026) */
+.jx-ny{background:radial-gradient(circle at 80% 10%,#3b3f9e 0,transparent 45%),linear-gradient(135deg,#0b1240 0%,#1b1f5e 50%,#4a1a6b 100%);box-shadow:0 12px 30px rgba(11,18,64,.32)}
+.jx-ny .jx-xm-kicker{color:#ffd166}
+.jx-ny-fw{flex:0 0 110px;width:110px;height:auto}
+.jx-ny-burst{animation:jxNyBurst 2.1s ease-out infinite}
+@keyframes jxNyBurst{0%{transform:scale(.2);opacity:0}25%{opacity:1}70%{transform:scale(1);opacity:1}100%{transform:scale(1.1);opacity:0}}
+.jx-ny-pick{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:.85rem;font-weight:700}
+.jx-ny-pick select{flex:1;min-width:200px;max-width:340px;min-height:42px;padding:8px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:#fff;color:#1b1f5e;font:inherit;font-weight:600}
+.jx-ny-board{position:relative;margin-top:16px;padding-top:12px;border-top:1px dashed rgba(255,255,255,.3);font-size:.92rem}
+.jx-ny-board p{margin:0 0 6px}
+.jx-ny-h{font-weight:700;color:#ffd166}
+.jx-ny-board ul{margin:0;padding-left:18px}
+.jx-ny-board li{margin:2px 0}
+.jx-ny-board b{font-variant-numeric:tabular-nums}
+@media (max-width:640px){.jx-ny-fw{width:90px;flex-basis:auto}.jx-ny-pick{justify-content:center}}
+@media (prefers-reduced-motion:reduce){.jx-ny-burst{animation:none}}
