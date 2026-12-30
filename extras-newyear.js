@@ -65,7 +65,8 @@
     ['United States (Chicago, Texas)', 'America/Chicago'], ['United States (Denver)', 'America/Denver'], ['United States (Phoenix)', 'America/Phoenix'],
     ['United States (Los Angeles, Seattle)', 'America/Los_Angeles'], ['United States (Alaska)', 'America/Anchorage'], ['United States (Hawaiʻi)', 'Pacific/Honolulu'],
     ['Uruguay', 'America/Montevideo'], ['Uzbekistan', 'Asia/Tashkent'], ['Vanuatu', 'Pacific/Efate'], ['Vatican City', 'Europe/Vatican'],
-    ['Venezuela', 'America/Caracas'], ['Vietnam', 'Asia/Ho_Chi_Minh'], ['Yemen', 'Asia/Aden'], ['Zambia', 'Africa/Lusaka'], ['Zimbabwe', 'Africa/Harare']
+    ['Venezuela', 'America/Caracas'], ['Vietnam', 'Asia/Ho_Chi_Minh'], ['Yemen', 'Asia/Aden'], ['Zambia', 'Africa/Lusaka'], ['Zimbabwe', 'Africa/Harare'],
+    ['Baker Island & Howland Island (USA, uninhabited)', 'Etc/GMT+12']
   ].filter(function (p) { try { new Intl.DateTimeFormat('en', { timeZone: p[1] }); return true; } catch (e) { return false; } });
   var DEFAULT = 'New Zealand';
   var LIGHTS = ['#ffd166', '#f72585', '#4cc9f0', '#06d6a0', '#ffd166', '#b5179e', '#4cc9f0', '#ffd166', '#06d6a0', '#f72585', '#4cc9f0', '#ffd166'];
@@ -83,6 +84,25 @@
     var celebrating = p.month === 1 && p.day === 1;
     var target = Date.UTC(p.year + 1, 0, 1) - offset;
     return { year: p.year, celebrating: celebrating, newYear: celebrating ? p.year : p.year + 1, left: celebrating ? 0 : target - t, target: target };
+  }
+  /* Midnight starting 1 January of `year` in time zone tz, as a timestamp. */
+  function nyTarget(tz, year, t) {
+    var p = parts(tz, t), wall = Date.UTC(p.year, p.month - 1, p.day, p.hour % 24, p.minute, p.second);
+    return Date.UTC(year, 0, 1) - (wall - Math.floor(t / 1000) * 1000);
+  }
+  function short(ms) {
+    var D = Math.floor(ms / 864e5), H = Math.floor(ms / 36e5) % 24, M = Math.floor(ms / 6e4) % 60, S = Math.floor(ms / 1e3) % 60;
+    return (D ? D + 'd ' : '') + H + 'h ' + pad(M) + 'm ' + pad(S) + 's';
+  }
+  function words(ms) {
+    var D = Math.floor(ms / 864e5), H = Math.floor(ms / 36e5) % 24, M = Math.floor(ms / 6e4) % 60, out = [];
+    if (D) out.push(D + (D === 1 ? ' day' : ' days'));
+    if (H) out.push(H + (H === 1 ? ' hour' : ' hours'));
+    if (!D) out.push(M + (M === 1 ? ' minute' : ' minutes'));
+    return out.join(' ');
+  }
+  function fromUrl() {
+    try { var q = new URLSearchParams(location.search).get('ny'); if (!q) return null; q = q.toLowerCase(); var m = PLACES.filter(function (p) { return p[0].toLowerCase() === q; })[0]; return m ? m[0] : null; } catch (e) { return null; }
   }
   function nzDate(t) { var p = parts('Pacific/Auckland', t); return { m: p.month, d: p.day, y: p.year }; }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
@@ -163,7 +183,7 @@
   function NewYear() {
     var nw = useState(Date.now()), now = nw[0], setNow = nw[1];
     useEffect(function () { var id = setInterval(function () { setNow(Date.now()); }, 1000); return function () { clearInterval(id); }; }, []);
-    var pick = JNZX.useStored('jnzx-ny-place', DEFAULT), place = pick[0], setPlace = pick[1];
+    var pick = useState(function () { return fromUrl() || DEFAULT; }), place = pick[0], setPlace = pick[1];
     var hide = JNZX.useStored('jnzx-ny-hide', ''), hidden = hide[0], setHidden = hide[1];
     var cp = useState(false), copied = cp[0], setCopied = cp[1];
     var nz = nzDate(now);
@@ -179,10 +199,16 @@
     var seen = {}, nextGroups = [];
     next.forEach(function (x) { var k = Math.round(x.s.target / 6e4); if (!seen[k]) { seen[k] = { t: x.s.target, names: [] }; nextGroups.push(seen[k]); } seen[k].names.push(x.p[0]); });
     nextGroups = nextGroups.slice(0, 4);
+    var tg = all.map(function (x) { return { name: x.p[0], t: nyTarget(x.p[1], seasonYear, now) }; }).sort(function (a, b) { return a.t - b.t; });
+    var ends = [['🌅 First to celebrate', tg[0]], ['🌙 Last to celebrate', tg[tg.length - 1]]].map(function (e) {
+      var d = e[1].t - now, state = d > 0 ? short(d) : d > -864e5 ? 'Celebrating now 🎉' : 'Already in ' + seasonYear;
+      return { label: e[0], name: e[1].name, state: state, at: nzTime(e[1].t) };
+    });
     var title = st.celebrating ? 'Happy New Year ' + st.newYear + '! 🎆' : 'Counting down to ' + st.newYear;
-    var url = 'https://www.thejamesnz.com/?v=2';
+    var url = 'https://www.thejamesnz.com/?v=2&ny=' + encodeURIComponent(cur[0]);
     function share() {
-      var data = { title: 'New Year countdown 🎆', text: 'Counting down to ' + seasonYear + ' with The James NZ 🎆', url: url };
+      var txt = st.celebrating ? 'Happy New Year ' + st.newYear + ' from ' + cur[0] + '! 🎆' : words(left) + ' until ' + st.newYear + ' in ' + cur[0] + '! Watch the live countdown 🎆';
+      var data = { title: 'New Year countdown · ' + cur[0] + ' 🎆', text: txt, url: url };
       function copy() { try { navigator.clipboard.writeText(url).then(function () { setCopied(true); setTimeout(function () { setCopied(false); }, 2500); }); } catch (e) { window.prompt('Copy this link:', url); } }
       if (navigator.share) navigator.share(data).catch(function (e) { if (e && e.name !== 'AbortError') copy(); }); else copy();
     }
@@ -200,6 +226,9 @@
           h('label', { className: 'jx-ny-pick' }, h('span', null, 'Country'),
             h('select', { value: cur[0], onChange: function (e) { setPlace(e.target.value); } },
               PLACES.map(function (p) { return h('option', { key: p[0], value: p[0] }, p[0]); }))))),
+      h('div', { className: 'jx-ny-ends' }, ends.map(function (e, i) {
+        return h('div', { key: i, className: 'jx-ny-end' }, h('small', null, e.label), h('strong', null, e.name), h('b', null, e.state), h('span', null, e.at + ' NZ time'));
+      })),
       h('div', { className: 'jx-ny-board' },
         h('p', null, h('strong', null, done), done === 1 ? ' place has' : ' places have', ' already welcomed ' + seasonYear + (done ? ' 🎉' : '.')),
         nextGroups.length > 0 && h('div', null,
