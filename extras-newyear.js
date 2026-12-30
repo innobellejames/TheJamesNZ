@@ -88,13 +88,76 @@
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function nzTime(t) { return new Date(t).toLocaleString('en-NZ', { timeZone: 'Pacific/Auckland', weekday: 'short', hour: 'numeric', minute: '2-digit' }); }
 
+  /* Real fireworks: rockets rise, burst into glowing sparks that fall and fade. */
+  var COLS = [[255, 209, 102], [247, 37, 133], [76, 201, 240], [6, 214, 160], [255, 255, 255], [199, 125, 255], [255, 140, 66]];
   function Fireworks() {
-    return h('svg', { className: 'jx-ny-fw', viewBox: '0 0 120 120', 'aria-hidden': true },
-      [[60, 48, '#ffd166', 0], [28, 70, '#f72585', 0.7], [92, 74, '#4cc9f0', 1.4]].map(function (b, i) {
-        return h('g', { key: i, className: 'jx-ny-burst', style: { animationDelay: b[3] + 's', transformOrigin: b[0] + 'px ' + b[1] + 'px' } },
-          [0, 45, 90, 135, 180, 225, 270, 315].map(function (a) { var r = a * Math.PI / 180; return h('line', { key: a, x1: b[0] + Math.cos(r) * 6, y1: b[1] + Math.sin(r) * 6, x2: b[0] + Math.cos(r) * 22, y2: b[1] + Math.sin(r) * 22, stroke: b[2], strokeWidth: 3, strokeLinecap: 'round' }); }),
-          h('circle', { cx: b[0], cy: b[1], r: 3.5, fill: '#fff' }));
-      }));
+    var ref = R.useRef(null);
+    useEffect(function () {
+      var c = ref.current; if (!c || !c.getContext) return;
+      var g = c.getContext('2d'), W = 0, H = 0, raf = 0, last = 0, nextLaunch = 0, visible = true, rockets = [], sparks = [];
+      var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+      function size() {
+        var r = c.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+        W = r.width; H = r.height; c.width = Math.max(1, W * dpr); c.height = Math.max(1, H * dpr); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      function pick() { return COLS[Math.random() * COLS.length | 0]; }
+      function launch() {
+        rockets.push({ x: W * (0.12 + Math.random() * 0.76), y: H, vx: (Math.random() - 0.5) * 0.8, vy: -(Math.sqrt(H) * 0.36 + Math.random() * 1.6), ty: H * (0.1 + Math.random() * 0.28), col: pick() });
+      }
+      function burst(x, y, col) {
+        var n = 70 + (Math.random() * 60 | 0), sp = 1.6 + Math.random() * 2.4, ring = Math.random() < 0.3, col2 = Math.random() < 0.45 ? pick() : col;
+        for (var i = 0; i < n; i++) {
+          var a = Math.PI * 2 * i / n + Math.random() * 0.12, s = ring ? sp : sp * (0.25 + Math.random() * 0.75);
+          sparks.push({ x: x, y: y, px: x, py: y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, decay: 0.007 + Math.random() * 0.01, col: i % 2 ? col : col2, tw: Math.random() < 0.35 });
+        }
+      }
+      function line(x1, y1, x2, y2, col, a, w) { g.strokeStyle = 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + a.toFixed(3) + ')'; g.lineWidth = w; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); }
+      function frame(t) {
+        raf = requestAnimationFrame(frame);
+        if (!visible || !W) { last = t; return; }
+        var dt = last ? Math.min(3, (t - last) / 16.7) : 1; last = t;
+        g.globalCompositeOperation = 'destination-out'; g.fillStyle = 'rgba(0,0,0,' + Math.min(1, 0.2 * dt) + ')'; g.fillRect(0, 0, W, H);
+        g.globalCompositeOperation = 'lighter'; g.lineCap = 'round';
+        if (t > nextLaunch) { launch(); if (Math.random() < 0.35) launch(); nextLaunch = t + 450 + Math.random() * 900; }
+        rockets = rockets.filter(function (r) {
+          var ox = r.x, oy = r.y; r.x += r.vx * dt; r.y += r.vy * dt; r.vy += 0.045 * dt;
+          line(ox, oy, r.x, r.y, [255, 228, 170], 0.95, 2.2);
+          if (Math.random() < 0.6) sparks.push({ x: r.x, y: r.y, px: r.x, py: r.y, vx: (Math.random() - 0.5) * 0.4, vy: Math.random() * 0.6, life: 0.6, decay: 0.03, col: [255, 200, 120], tw: true });
+          if (r.y <= r.ty || r.vy >= -0.5) { burst(r.x, r.y, r.col); return false; }
+          return true;
+        });
+        sparks = sparks.filter(function (p) {
+          p.px = p.x; p.py = p.y; var f = Math.pow(0.984, dt);
+          p.vx *= f; p.vy = p.vy * f + 0.035 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.life -= p.decay * dt;
+          if (p.life <= 0) return false;
+          line(p.px, p.py, p.x, p.y, p.col, p.life * (p.tw ? 0.45 + Math.random() * 0.55 : 1), 2);
+          return true;
+        });
+      }
+      function still() {
+        cancelAnimationFrame(raf); raf = 0; size(); g.clearRect(0, 0, W, H); g.globalCompositeOperation = 'lighter'; g.lineCap = 'round';
+        [[0.22, 0.2], [0.55, 0.12], [0.8, 0.24]].forEach(function (b, k) {
+          var x = W * b[0], y = H * b[1], col = COLS[k * 2 % COLS.length];
+          for (var i = 0; i < 48; i++) { var a = Math.PI * 2 * i / 48, r1 = 6, r2 = 26 + (i % 3) * 8; line(x + Math.cos(a) * r1, y + Math.sin(a) * r1, x + Math.cos(a) * r2, y + Math.sin(a) * r2, col, 0.85, 2); }
+        });
+      }
+      function start() { if (mq && mq.matches) { still(); return; } size(); if (!raf) { last = 0; raf = requestAnimationFrame(frame); } }
+      start();
+      var onResize = function () { if (mq && mq.matches) still(); else size(); };
+      window.addEventListener('resize', onResize);
+      var onMq = function () { cancelAnimationFrame(raf); raf = 0; rockets = []; sparks = []; start(); };
+      if (mq) { if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq); }
+      var onVis = function () { visible = !document.hidden; };
+      document.addEventListener('visibilitychange', onVis);
+      var io = window.IntersectionObserver ? new IntersectionObserver(function (es) { visible = es[0].isIntersecting && !document.hidden; }) : null;
+      if (io) io.observe(c);
+      return function () {
+        cancelAnimationFrame(raf); window.removeEventListener('resize', onResize); document.removeEventListener('visibilitychange', onVis);
+        if (mq) { if (mq.removeEventListener) mq.removeEventListener('change', onMq); else if (mq.removeListener) mq.removeListener(onMq); }
+        if (io) io.disconnect();
+      };
+    }, []);
+    return h('canvas', { ref: ref, className: 'jx-ny-canvas', 'aria-hidden': true });
   }
 
   function NewYear() {
@@ -124,11 +187,10 @@
       if (navigator.share) navigator.share(data).catch(function (e) { if (e && e.name !== 'AbortError') copy(); }); else copy();
     }
     return h('section', { className: 'jx-xm jx-ny jx-keep-colour', 'aria-label': 'New Year countdown' },
+      h(Fireworks),
       h('div', { className: 'jx-xm-lights', 'aria-hidden': true }, LIGHTS.map(function (c, i) { return h('i', { key: i, style: { background: c, color: c, animationDelay: (i % 4) * 0.4 + 's' } }); })),
-      h('div', { className: 'jx-xm-sparkles', 'aria-hidden': true }, [8, 22, 37, 51, 66, 80, 93].map(function (x, i) { return h('span', { key: i, style: { left: x + '%', animationDelay: (i * 1.1) + 's' } }, i % 2 ? '✦' : '✧'); })),
       h('button', { type: 'button', className: 'jx-xm-x', 'aria-label': 'Hide the New Year countdown', title: 'Hide until next year', onClick: function () { setHidden(String(seasonYear)); } }, '×'),
       h('div', { className: 'jx-xm-main' },
-        h(Fireworks),
         h('div', { className: 'jx-xm-text' },
           h('p', { className: 'jx-xm-kicker' }, 'New Year ' + seasonYear + ' · ' + cur[0]),
           h('h2', null, title),
