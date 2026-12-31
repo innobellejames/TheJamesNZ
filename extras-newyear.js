@@ -207,9 +207,9 @@
     var title = st.celebrating ? 'Happy New Year ' + st.newYear + '! 🎆' : 'Counting down to ' + st.newYear;
     var url = 'https://www.thejamesnz.com/?v=2&ny=' + encodeURIComponent(cur[0]);
     function share() {
-      var txt = st.celebrating ? 'Happy New Year ' + st.newYear + ' from ' + cur[0] + '! 🎆' : words(left) + ' until ' + st.newYear + ' in ' + cur[0] + '! Watch the live countdown 🎆';
+      var txt = st.celebrating ? 'Happy New Year ' + st.newYear + ' from ' + cur[0] + '! 🎆 It is already ' + st.newYear + ' there.' : '🎆 New Year countdown · ' + cur[0] + '\n⏳ ' + words(left) + ' to go until ' + st.newYear + '\n🕛 Midnight in ' + cur[0] + ' is ' + nzTime(st.target) + ' New Zealand time\nWatch it live:';
       var data = { title: 'New Year countdown · ' + cur[0] + ' 🎆', text: txt, url: url };
-      function copy() { try { navigator.clipboard.writeText(url).then(function () { setCopied(true); setTimeout(function () { setCopied(false); }, 2500); }); } catch (e) { window.prompt('Copy this link:', url); } }
+      function copy() { try { navigator.clipboard.writeText(txt + '\n' + url).then(function () { setCopied(true); setTimeout(function () { setCopied(false); }, 2500); }); } catch (e) { window.prompt('Copy this link:', url); } }
       if (navigator.share) navigator.share(data).catch(function (e) { if (e && e.name !== 'AbortError') copy(); }); else copy();
     }
     return h('section', { className: 'jx-xm jx-ny jx-keep-colour', 'aria-label': 'New Year countdown' },
