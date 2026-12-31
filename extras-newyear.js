@@ -253,8 +253,8 @@
     var title = st.celebrating ? 'Happy New Year ' + st.newYear + '! 🎆' : 'Counting down to ' + st.newYear;
     var url = 'https://www.thejamesnz.com/?v=2&ny=' + encodeURIComponent(cur[0]);
     function share() {
-      var txt = st.celebrating ? 'Happy New Year ' + st.newYear + ' from ' + cur[0] + '! 🎆 It is already ' + st.newYear + ' there.' : '🎆 New Year countdown · ' + cur[0] + '\n⏳ ' + words(left) + ' to go until ' + st.newYear + '\n🕛 Midnight in ' + cur[0] + ' is ' + nzTime(st.target) + ' New Zealand time\nWatch it live:';
-      var title = 'New Year countdown · ' + cur[0] + ' 🎆', slug = cur[0].replace(/[^A-Za-z0-9]+/g, '-').toLowerCase();
+      var txt = '🎆 New Year countdown - ' + cur[0] + '\nWatch it live:';
+      var title = 'New Year countdown - ' + cur[0], slug = cur[0].replace(/[^A-Za-z0-9]+/g, '-').toLowerCase();
       var pic = cardUrl(cur[0], st, left, now), file = pic && dataFile(pic, 'new-year-countdown-' + slug + '.png');
       function copy() { try { navigator.clipboard.writeText(txt + '\n' + url).then(function () { setCopied(true); setTimeout(function () { setCopied(false); }, 2500); }); } catch (e) { window.prompt('Copy this link:', url); } }
       function plain() { if (navigator.share) navigator.share({ title: title, text: txt, url: url }).catch(function (e) { if (e && e.name !== 'AbortError') copy(); }); else copy(); }
