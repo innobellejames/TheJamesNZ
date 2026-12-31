@@ -180,6 +180,52 @@
     return h('canvas', { ref: ref, className: 'jx-ny-canvas', 'aria-hidden': true });
   }
 
+  /* A square picture of the countdown as it stands right now, for sharing. */
+  function cardUrl(name, st, left, nowT) {
+    var S = 1080, c = document.createElement('canvas'); c.width = S; c.height = S;
+    var g = c.getContext('2d'); if (!g) return null;
+    var bg = g.createLinearGradient(0, 0, 0, S); bg.addColorStop(0, '#060a26'); bg.addColorStop(0.55, '#10164a'); bg.addColorStop(1, '#2a1450');
+    g.fillStyle = bg; g.fillRect(0, 0, S, S); g.lineCap = 'round';
+    [[190, 180, 0, 1], [880, 165, 1, 0.9], [540, 100, 2, 0.7], [70, 420, 3, 0.5], [1010, 420, 5, 0.5], [130, 990, 6, 0.6], [950, 990, 4, 0.6]].forEach(function (b) {
+      var col = COLS[b[2]];
+      for (var i = 0; i < 40; i++) {
+        var a = Math.PI * 2 * i / 40, r1 = 14 * b[3], r2 = (60 + (i % 3) * 24) * b[3];
+        g.strokeStyle = 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + (0.45 + (i % 2) * 0.4) + ')'; g.lineWidth = 5;
+        g.beginPath(); g.moveTo(b[0] + Math.cos(a) * r1, b[1] + Math.sin(a) * r1); g.lineTo(b[0] + Math.cos(a) * r2, b[1] + Math.sin(a) * r2); g.stroke();
+      }
+    });
+    function fit(text, weight, size, family, max) { var s = size; do { g.font = weight + ' ' + s + 'px ' + family; s -= 2; } while (g.measureText(text).width > max && s > 16); }
+    function rr(x, y, w, hh, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + hh, r); g.arcTo(x + w, y + hh, x, y + hh, r); g.arcTo(x, y + hh, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+    var SANS = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif', SERIF = '"Playfair Display", Georgia, serif';
+    g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+    var kick = ('New Year ' + st.newYear + ' · ' + name).toUpperCase();
+    g.fillStyle = '#ffd166'; fit(kick, '700', 38, SANS, 960); g.fillText(kick, S / 2, 350);
+    var title = st.celebrating ? 'Happy New Year ' + st.newYear + '!' : 'Counting down to ' + st.newYear;
+    g.fillStyle = '#ffffff'; fit(title, '700', 76, SERIF, 960); g.fillText(title, S / 2, 450);
+    if (!st.celebrating) {
+      var D = Math.floor(left / 864e5), H = Math.floor(left / 36e5) % 24, M = Math.floor(left / 6e4) % 60, Sx = Math.floor(left / 1e3) % 60;
+      var tiles = [[D, D === 1 ? 'DAY' : 'DAYS'], [pad(H), 'HOURS'], [pad(M), 'MINS'], [pad(Sx), 'SECS']], w = 205, gap = 26, x0 = (S - (w * 4 + gap * 3)) / 2;
+      tiles.forEach(function (t, i) {
+        var x = x0 + i * (w + gap), y = 510;
+        rr(x, y, w, 220, 28); g.fillStyle = 'rgba(255,255,255,0.12)'; g.fill(); g.strokeStyle = 'rgba(255,255,255,0.35)'; g.lineWidth = 2; g.stroke();
+        g.fillStyle = i === 3 ? '#ffd166' : '#ffffff'; g.font = '700 112px ' + SANS; g.fillText(String(t[0]), x + w / 2, y + 140);
+        g.fillStyle = 'rgba(255,255,255,0.85)'; g.font = '600 28px ' + SANS; g.fillText(t[1], x + w / 2, y + 190);
+      });
+      var mid = 'Midnight in ' + name + ': ' + nzTime(st.target) + ' NZ time';
+      g.fillStyle = '#ffffff'; fit(mid, '600', 36, SANS, 960); g.fillText(mid, S / 2, 810);
+    } else {
+      var done = 'It is already ' + st.newYear + ' in ' + name + ' 🎉';
+      g.fillStyle = '#ffffff'; fit(done, '600', 48, SANS, 960); g.fillText(done, S / 2, 640);
+    }
+    var snap = 'Counted at ' + nzTime(nowT) + ' NZ time · see it live at thejamesnz.com';
+    g.fillStyle = 'rgba(255,255,255,0.75)'; fit(snap, '500', 28, SANS, 960); g.fillText(snap, S / 2, 868);
+    g.fillStyle = '#ffd166'; g.font = '700 40px ' + SERIF; g.fillText('The James NZ', S / 2, 990);
+    try { return c.toDataURL('image/png'); } catch (e) { return null; }
+  }
+  function dataFile(url, name) {
+    try { var b = atob(url.split(',')[1]), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return new File([u], name, { type: 'image/png' }); } catch (e) { return null; }
+  }
+
   function NewYear() {
     var nw = useState(Date.now()), now = nw[0], setNow = nw[1];
     useEffect(function () { var id = setInterval(function () { setNow(Date.now()); }, 1000); return function () { clearInterval(id); }; }, []);
@@ -208,9 +254,17 @@
     var url = 'https://www.thejamesnz.com/?v=2&ny=' + encodeURIComponent(cur[0]);
     function share() {
       var txt = st.celebrating ? 'Happy New Year ' + st.newYear + ' from ' + cur[0] + '! 🎆 It is already ' + st.newYear + ' there.' : '🎆 New Year countdown · ' + cur[0] + '\n⏳ ' + words(left) + ' to go until ' + st.newYear + '\n🕛 Midnight in ' + cur[0] + ' is ' + nzTime(st.target) + ' New Zealand time\nWatch it live:';
-      var data = { title: 'New Year countdown · ' + cur[0] + ' 🎆', text: txt, url: url };
+      var title = 'New Year countdown · ' + cur[0] + ' 🎆', slug = cur[0].replace(/[^A-Za-z0-9]+/g, '-').toLowerCase();
+      var pic = cardUrl(cur[0], st, left, now), file = pic && dataFile(pic, 'new-year-countdown-' + slug + '.png');
       function copy() { try { navigator.clipboard.writeText(txt + '\n' + url).then(function () { setCopied(true); setTimeout(function () { setCopied(false); }, 2500); }); } catch (e) { window.prompt('Copy this link:', url); } }
-      if (navigator.share) navigator.share(data).catch(function (e) { if (e && e.name !== 'AbortError') copy(); }); else copy();
+      function plain() { if (navigator.share) navigator.share({ title: title, text: txt, url: url }).catch(function (e) { if (e && e.name !== 'AbortError') copy(); }); else copy(); }
+      if (file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) navigator.share({ title: title, text: txt + ' ' + url, files: [file] }).catch(function (e) { if (e && e.name !== 'AbortError') plain(); });
+      else plain();
+    }
+    function save() {
+      var pic = cardUrl(cur[0], st, left, now); if (!pic) return;
+      var a = document.createElement('a'); a.href = pic; a.download = 'new-year-countdown-' + cur[0].replace(/[^A-Za-z0-9]+/g, '-').toLowerCase() + '.png';
+      document.body.appendChild(a); a.click(); a.remove();
     }
     return h('section', { className: 'jx-xm jx-ny jx-keep-colour', 'aria-label': 'New Year countdown' },
       h(Fireworks),
@@ -237,7 +291,8 @@
             return h('li', { key: i }, h('b', null, nzTime(g.t)), ' — ', g.names.slice(0, 3).join(', ') + (g.names.length > 3 ? ' +' + (g.names.length - 3) + ' more' : ''));
           })))),
       h('div', { className: 'jx-xm-share' },
-        h('button', { type: 'button', className: 'jx-xm-copy', onClick: share }, copied ? '✓ Link copied' : '📤 Share')));
+        h('button', { type: 'button', className: 'jx-xm-copy', onClick: share }, copied ? '✓ Copied' : '📤 Share'),
+        h('button', { type: 'button', className: 'jx-xm-copy', onClick: save }, '🖼️ Save picture')));
   }
 
   try {
